@@ -1,19 +1,10 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Building2, GraduationCap, Home, ShoppingBag, Stethoscope } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Picture from './ui/Picture.jsx';
-import { sectors } from '../data/projects.js';
-import { showSector } from '../lib/sectorEvents.js';
 import { CONTACT_URL } from '../lib/links.js';
 
 const ease = [0.22, 0.61, 0.36, 1];
-export const sectorIcons = {
-  residential: Home,
-  corporate: Building2,
-  retail: ShoppingBag,
-  education: GraduationCap,
-  health: Stethoscope,
-};
 
 export default function Hero() {
   const ref = useRef(null);
@@ -23,7 +14,7 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative bg-ivory pt-[72px] md:pt-[84px]">
-      <div className="relative isolate flex min-h-[620px] items-center overflow-hidden md:min-h-[calc(100svh-84px-120px)] lg:min-h-[640px]">
+      <div className="relative isolate flex min-h-[620px] items-center overflow-hidden md:min-h-[calc(100svh-84px)] lg:min-h-[640px]">
         {/* Full-width photograph, faded into the page colour so the headline reads over it */}
         <motion.div
           className="absolute inset-0 -z-20"
@@ -86,34 +77,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Sector strip */}
-      <div className="relative z-10 border-y border-line bg-paper">
-        <ul className="container-x !max-w-[1440px] no-scrollbar flex overflow-x-auto md:grid md:grid-cols-5 md:overflow-visible">
-          {sectors.map((s, i) => {
-            const Icon = sectorIcons[s.id];
-            return (
-              <motion.li
-                key={s.id}
-                className="min-w-[132px] flex-1 md:min-w-0"
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 1 + i * 0.08, ease }}
-              >
-                <button
-                  type="button"
-                  onClick={() => showSector(s.id)}
-                  className={`group flex w-full flex-col items-center gap-3 px-3 py-6 text-center md:py-8 ${
-                    i > 0 ? 'md:border-l md:border-line' : ''
-                  }`}
-                >
-                  <Icon size={30} strokeWidth={1.3} className="text-bronze transition-transform duration-500 group-hover:-translate-y-1" />
-                  <span className="text-[15px] font-semibold text-charcoal md:text-[16.5px]">{s.name}</span>
-                </button>
-              </motion.li>
-            );
-          })}
-        </ul>
-      </div>
     </section>
   );
 }
