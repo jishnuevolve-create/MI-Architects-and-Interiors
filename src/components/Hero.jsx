@@ -23,47 +23,48 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative bg-ivory pt-[72px] md:pt-[84px]">
-      <div className="relative flex flex-col lg:block">
-        {/* Photo with a sweeping arch on its left edge (desktop); full-bleed card on mobile */}
+      <div className="relative isolate flex min-h-[620px] items-center overflow-hidden md:min-h-[calc(100svh-84px-120px)] lg:min-h-[640px]">
+        {/* Full-width photograph, faded into the page colour so the headline reads over it */}
         <motion.div
-          className="relative order-2 mx-5 mb-6 h-[300px] overflow-hidden rounded-[24px] sm:h-[420px] lg:order-none lg:mb-0 lg:absolute lg:inset-y-0 lg:right-0 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[64%] lg:rounded-none lg:rounded-tl-[46%_100%] lg:border-l-[26px] lg:border-cream"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease }}
+          className="absolute inset-0 -z-20"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.4, ease }}
         >
-          <motion.div className="h-full w-full origin-center" style={reduce ? undefined : { scale: imgScale }}>
+          <motion.div className="h-full w-full origin-right" style={reduce ? undefined : { scale: imgScale }}>
             <Picture
               name="work/double-height-residence/02"
               alt="Double-height living room with stone feature walls, layered lighting and a full-height artwork"
-              sizes="(min-width: 1024px) 64vw, 100vw"
+              sizes="100vw"
               priority
               className="h-full w-full"
+              imgClassName="object-[70%_center] md:object-center"
             />
           </motion.div>
         </motion.div>
-        <div className="container-x relative order-1 !max-w-[1440px] pt-8 pb-8 md:py-16 lg:flex lg:min-h-[500px] lg:items-center lg:py-14 xl:min-h-[540px]">
-          <div className="mc mx-auto max-w-[560px] md:mx-0 lg:max-w-[42%] xl:max-w-[520px]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(246,241,232,0.88)_0%,rgba(246,241,232,0.78)_55%,rgba(246,241,232,0.92)_100%)] md:bg-[linear-gradient(90deg,rgba(246,241,232,0.97)_0%,rgba(246,241,232,0.9)_32%,rgba(246,241,232,0.55)_58%,rgba(246,241,232,0.12)_85%,rgba(246,241,232,0)_100%)]"
+        />
+
+        <div className="container-x relative !max-w-[1440px] py-16 md:py-20">
+          <div className="mc mx-auto max-w-[620px] md:mx-0 lg:max-w-[560px]">
             <motion.h1
-              className="display text-[40px] font-normal text-charcoal sm:text-[50px] lg:text-[50px] xl:text-[58px]"
+              className="display text-[40px] font-normal text-charcoal sm:text-[52px] lg:text-[56px] xl:text-[64px]"
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease }}
             >
               Spaces Designed <span className="whitespace-nowrap">with Purpose.</span>
-              <em className="mt-1 block text-bronze-deep">Built with Precision.</em>
+              <span className="font-accent mt-2 block text-[1.22em] leading-[1] font-medium text-bronze-deep italic">
+                Built with Precision.
+              </span>
             </motion.h1>
-            <motion.span
-              aria-hidden="true"
-              className="mx-auto mt-8 block h-[3px] w-20 origin-left bg-bronze md:mx-0"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, delay: 0.6, ease }}
-            />
             <motion.p
-              className="mt-7 max-w-[440px] text-[16px] leading-[1.75] text-ink"
+              className="mt-7 max-w-[460px] text-[16.5px] leading-[1.75] text-ink"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.7, ease }}
+              transition={{ duration: 0.9, delay: 0.55, ease }}
             >
               Interiors designed in our studio, made in our own factory and built by our own site teams, from
               Ahmedabad.
@@ -72,28 +73,15 @@ export default function Hero() {
               className="mt-9 flex flex-wrap gap-3"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.85, ease }}
+              transition={{ duration: 0.9, delay: 0.7, ease }}
             >
               <a href="#projects" className="btn btn-dark">
                 Explore Projects <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" />
               </a>
-              <a href={CONTACT_URL} className="btn border border-espresso/30 text-espresso hover:bg-espresso hover:text-white">
+              <a href={CONTACT_URL} className="btn border border-espresso/30 bg-ivory/60 text-espresso backdrop-blur-sm hover:bg-espresso hover:text-white">
                 Get a Free Quotation
               </a>
             </motion.div>
-            <motion.ul
-              className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-ink/80"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.9, delay: 1.1 }}
-            >
-              {['15+ years of practice', '200+ clients', 'In-house furniture factory'].map((t) => (
-                <li key={t} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-bronze" aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </motion.ul>
           </div>
         </div>
       </div>

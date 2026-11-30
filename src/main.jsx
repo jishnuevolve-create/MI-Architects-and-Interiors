@@ -4,6 +4,7 @@ import '@fontsource/libre-caslon-text/latin-400.css';
 import '@fontsource/libre-caslon-text/latin-400-italic.css';
 import '@fontsource/libre-caslon-text/latin-700.css';
 import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import './index.css';
 import App from './App.jsx';
 
