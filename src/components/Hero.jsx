@@ -57,8 +57,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.55, ease }}
             >
-              Interiors designed in our studio, made in our own factory and built by our own site teams, from
-              Ahmedabad.
+              Interiors designed in our studio, made in our own factory and built by our own site teams.
             </motion.p>
             <motion.div
               className="mt-9 flex flex-wrap gap-3"
