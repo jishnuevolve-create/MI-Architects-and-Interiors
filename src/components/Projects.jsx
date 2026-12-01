@@ -97,7 +97,7 @@ export default function Projects({ onPage = false }) {
   }, []);
 
   return (
-    <section id="projects" className="my-3 bg-cream/70 py-16 md:my-5 md:py-24">
+    <section id="projects" className="bg-paper py-20 md:py-28">
       <div className="container-x">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="mc md:col-span-7">

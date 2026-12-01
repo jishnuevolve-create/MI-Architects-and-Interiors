@@ -6,9 +6,9 @@ import { pageLink } from '../lib/links.js';
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="py-3 md:py-5">
+    <section id="capabilities" className="bg-ivory py-20 md:py-28">
       <div className="container-x !max-w-[1440px]">
-        <div className="rounded-[28px] border border-line bg-paper p-6 sm:p-10 lg:p-12 xl:p-14">
+        <div>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="mc lg:col-span-4">
               <p className="eyebrow">Our capabilities</p>
@@ -27,7 +27,7 @@ export default function Capabilities() {
             <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:col-span-8">
               {services.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={i * 0.06}>
-                  <div className="group relative h-full overflow-hidden rounded-[16px] border border-line bg-ivory transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-bronze/50 hover:shadow-[0_18px_40px_-24px_rgba(74,51,38,0.45)]">
+                  <div className="group relative h-full overflow-hidden rounded-[16px] border border-line bg-paper transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-bronze/50 hover:shadow-[0_18px_40px_-24px_rgba(74,51,38,0.45)]">
                     <div className="overflow-hidden">
                       <Picture
                         name={s.image}

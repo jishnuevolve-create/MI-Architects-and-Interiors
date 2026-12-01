@@ -18,9 +18,9 @@ export default function InnerHero({ index, page, title, accent, intro, image, im
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
 
   return (
-    <section ref={ref} className="bg-ivory pt-[84px] pb-4 md:pt-[100px] md:pb-6" aria-labelledby="page-title">
-      <div className="container-x !max-w-[1440px]">
-        <div className="relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden rounded-[32px] md:h-[78vh] md:max-h-[820px] md:min-h-[600px]">
+    <section ref={ref} className="bg-ivory pt-[72px] md:pt-[84px]" aria-labelledby="page-title">
+      <div>
+        <div className="relative isolate flex min-h-[560px] flex-col justify-end overflow-hidden md:h-[calc(100svh-84px)] md:max-h-[900px] md:min-h-[600px]">
           <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { scale, y }}>
             <Picture name={image} alt={imageAlt} sizes="100vw" priority className="h-full w-full" />
           </motion.div>
@@ -28,7 +28,7 @@ export default function InnerHero({ index, page, title, accent, intro, image, im
 
           {/* Chapter mark */}
           <motion.div
-            className="absolute top-7 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-white md:top-9 md:left-10 md:translate-x-0"
+            className="absolute top-7 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-white md:top-10 md:left-[max(40px,calc((100vw-1440px)/2+40px))] md:translate-x-0"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -38,7 +38,7 @@ export default function InnerHero({ index, page, title, accent, intro, image, im
             <span className="text-[11px] font-semibold tracking-[0.28em] uppercase">{page}</span>
           </motion.div>
 
-          <div className="mc px-6 pt-24 pb-8 text-white md:px-10 md:pt-0 md:pb-12 lg:px-14 lg:pb-14">
+          <div className="mc container-x !max-w-[1440px] pt-24 pb-10 text-white md:pt-0 md:pb-14 lg:pb-16">
             <motion.nav
               aria-label="Breadcrumb"
               className="mc-row flex items-center gap-1.5 text-[13px] text-white/70"

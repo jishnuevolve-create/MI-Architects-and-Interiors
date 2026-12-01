@@ -28,11 +28,11 @@ export default function Manufacturing() {
   };
 
   return (
-    <section id="manufacturing" className="py-3 md:py-5">
-      <div className="container-x !max-w-[1440px]">
-        <div className="overflow-hidden rounded-[28px] border border-line bg-paper">
+    <section id="manufacturing" className="bg-ivory">
+      <div>
+        <div>
           <div className="grid lg:grid-cols-12">
-            <Reveal className="mc p-7 sm:p-10 lg:col-span-5 lg:p-12 xl:p-14">
+            <Reveal className="mc flex flex-col justify-center px-5 py-16 md:px-10 md:py-24 lg:col-span-5 lg:py-28 lg:pr-14 lg:pl-[max(40px,calc((100vw-1440px)/2+40px))]">
               <p className="eyebrow">Manufacturing</p>
               <h2 className="display mt-5 text-[34px] md:text-[44px] xl:text-[48px]">
                 Built for <em className="text-bronze-deep">Precision &amp; Scale.</em>
@@ -54,8 +54,8 @@ export default function Manufacturing() {
             </Reveal>
 
             {/* Studio film, with the factory floor as its cover */}
-            <Reveal delay={0.1} className="lg:col-span-7 lg:p-5 lg:pl-0">
-              <div className="relative h-full min-h-[280px] overflow-hidden bg-charcoal lg:rounded-[20px]">
+            <Reveal delay={0.1} className="lg:col-span-7">
+              <div className="relative h-full min-h-[300px] overflow-hidden bg-charcoal md:min-h-[460px] lg:min-h-[620px]">
                 <video
                   ref={videoRef}
                   className="absolute inset-0 h-full w-full object-cover"
@@ -86,7 +86,7 @@ export default function Manufacturing() {
             </Reveal>
           </div>
 
-          <ul className="grid grid-cols-3 gap-2 border-t border-line p-2 sm:gap-4 sm:p-5">
+          <ul className="container-x !max-w-[1440px] grid grid-cols-3 gap-2 py-6 sm:gap-4 md:py-10">
             {strip.map((f) => (
               <li key={f.name}>
                 <Picture name={f.name} alt={f.label} sizes="33vw" className="aspect-[16/10] w-full rounded-[12px]" />

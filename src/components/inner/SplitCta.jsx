@@ -8,10 +8,10 @@ import { CONTACT_URL } from '../../lib/links.js';
 /** Closing invitation for inner pages: espresso panel with a photograph. */
 export default function SplitCta({ title = 'Have a space in mind?', accent = 'Let’s build it together.', image = 'photos/residence-lounge' }) {
   return (
-    <section aria-label="Start your project" className="py-4 md:py-6">
-      <div className="container-x !max-w-[1440px]">
-        <div className="grid overflow-hidden rounded-[32px] bg-espresso text-white lg:grid-cols-2">
-          <Reveal className="mc flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+    <section aria-label="Start your project">
+      <div>
+        <div className="grid overflow-hidden bg-espresso text-white lg:grid-cols-2">
+          <Reveal className="mc flex flex-col justify-center px-5 py-16 md:px-10 md:py-24 lg:pr-16 lg:pl-[max(40px,calc((100vw-1440px)/2+40px))]">
             <p className="eyebrow !text-[#e2c393] before:!bg-[#e2c393]">Start your project</p>
             <h2 className="display mt-6 text-[34px] leading-[1.1] md:text-[48px]">
               {title} <em className="block text-[#e2c393]">{accent}</em>
@@ -28,7 +28,7 @@ export default function SplitCta({ title = 'Have a space in mind?', accent = 'Le
               </a>
             </div>
           </Reveal>
-          <Parallax amount={8} className="min-h-[280px] lg:min-h-[520px]">
+          <Parallax amount={8} className="min-h-[300px] lg:min-h-[600px]">
             <Picture name={image} alt="" sizes="(min-width: 1024px) 50vw, 100vw" className="h-full w-full" />
           </Parallax>
         </div>

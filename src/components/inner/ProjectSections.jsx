@@ -127,9 +127,9 @@ function Gallery({ filter, setFilter, onOpen }) {
   const chips = [{ id: 'all', name: 'All projects' }, ...sectors];
 
   return (
-    <section id="projects" className="scroll-mt-24 py-4 md:py-6">
+    <section id="projects" className="scroll-mt-24 bg-paper py-16 md:py-24">
       <div className="container-x !max-w-[1440px]">
-        <div className="rounded-[32px] border border-line bg-paper p-5 sm:p-8 lg:p-12">
+        <div>
           <div className="mc flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <Reveal>
               <p className="eyebrow">The portfolio</p>

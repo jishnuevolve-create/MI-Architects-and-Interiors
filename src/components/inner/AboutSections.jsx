@@ -90,9 +90,9 @@ export function Intro() {
 /** Story: sticky heading and photo collage beside the long-form text. */
 export function Story() {
   return (
-    <section className="py-4 md:py-6">
+    <section className="bg-paper py-20 md:py-28">
       <div className="container-x !max-w-[1440px]">
-        <div className="rounded-[32px] border border-line bg-paper p-6 sm:p-10 lg:p-16">
+        <div>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
               <div className="mc lg:sticky lg:top-32">
@@ -184,9 +184,9 @@ function Counter({ value }) {
 /** Figures from the company profile, large on espresso. */
 export function Numbers() {
   return (
-    <section className="py-4 md:py-6">
+    <section className="relative overflow-hidden bg-espresso py-20 md:py-28">
       <div className="container-x !max-w-[1440px]">
-        <div className="relative overflow-hidden rounded-[32px] bg-espresso px-6 py-14 text-white sm:px-10 md:py-20 lg:px-16">
+        <div className="relative text-white">
           <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full border border-[#e2c393]/20" />
           <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rounded-full border border-[#e2c393]/15" />
           <Reveal className="mc">

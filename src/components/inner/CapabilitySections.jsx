@@ -66,9 +66,9 @@ export function CapabilityChapters() {
   }, []);
 
   return (
-    <section id="capabilities" className="py-4 md:py-6">
+    <section id="capabilities" className="bg-paper py-16 md:py-24">
       <div className="container-x !max-w-[1440px]">
-        <div className="rounded-[32px] border border-line bg-paper p-6 sm:p-10 lg:p-14">
+        <div>
           <div className="lg:grid lg:grid-cols-12 lg:gap-16">
             {/* Pinned photograph (desktop) */}
             <div className="hidden lg:col-span-6 lg:block">
@@ -229,9 +229,9 @@ export function FilmFeature() {
   const poster = imageInfo('film/aerial');
 
   return (
-    <section className="py-4 md:py-6">
-      <div className="container-x !max-w-[1440px]">
-        <div className="relative overflow-hidden rounded-[32px] bg-charcoal">
+    <section>
+      <div>
+        <div className="relative overflow-hidden bg-charcoal">
           <video
             ref={videoRef}
             className="aspect-[4/3] w-full object-cover sm:aspect-video"

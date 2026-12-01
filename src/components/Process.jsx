@@ -44,7 +44,7 @@ export default function Process() {
   const current = processSteps[step];
 
   return (
-    <section id="process" ref={ref} className="relative h-[340vh] lg:h-[360vh]">
+    <section id="process" ref={ref} className="relative h-[340vh] bg-paper lg:h-[360vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[84px] pb-6 md:pt-24">
         <div className="container-x w-full">
           <div className="mc grid gap-4 md:grid-cols-12 md:items-end md:gap-8">
