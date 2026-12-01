@@ -6,7 +6,7 @@ import Reveal from './ui/Reveal.jsx';
 import ProjectDetail from './ProjectDetail.jsx';
 import { projects, projectsBySector, sectors } from '../data/projects.js';
 import { SECTOR_EVENT } from '../lib/sectorEvents.js';
-import { CONTACT_URL } from '../lib/links.js';
+import { CONTACT_URL, sectorLink } from '../lib/links.js';
 
 const HASH_PREFIX = '#project/';
 const FIRST_BATCH = 6;
@@ -103,14 +103,15 @@ export default function Projects({ onPage = false }) {
   const list = projectsBySector(active);
   const visible = showAll ? list : list.slice(0, FIRST_BATCH);
 
+  // A sector opens its projects on the Projects page; on desktop the first click on a
+  // closed panel just opens it, a click on the open panel goes to its projects.
   const choose = (id) => {
     holdAuto();
-    setActive(id);
-    setShowAll(onPage);
-    // Below the desktop layout the project list sits under the tiles: bring it into view.
-    if (window.innerWidth < 1024) {
-      setTimeout(() => document.getElementById('sector-panel')?.scrollIntoView({ block: 'start' }), 60);
+    if (window.innerWidth >= 1024 && id !== active) {
+      setActive(id);
+      return;
     }
+    window.location.href = sectorLink(id);
   };
 
   const openProject = useCallback((i) => {
@@ -176,7 +177,7 @@ export default function Projects({ onPage = false }) {
           <Reveal delay={0.1} className="mc md:col-span-5">
             <p className="text-[15.5px] leading-[1.75] text-ink md:max-w-[400px] md:justify-self-end">
               From villas to clinics, the same studio draws the plans, makes the furniture and runs the site.
-              Choose a sector to see the work.
+              Select a sector to see its projects.
             </p>
           </Reveal>
         </div>
@@ -200,8 +201,7 @@ export default function Projects({ onPage = false }) {
                 role="tab"
                 id={`sector-tab-${s.id}`}
                 aria-selected={isActive}
-                aria-controls="sector-panel"
-                onClick={() => choose(s.id)}
+                                onClick={() => choose(s.id)}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '0px 0px -10% 0px' }}
@@ -270,116 +270,6 @@ export default function Projects({ onPage = false }) {
           })}
         </div>
 
-        {/* Selected sector */}
-        <div
-          id="sector-panel"
-          role="tabpanel"
-          aria-labelledby={`sector-tab-${active}`}
-          className="mt-14 grid gap-10 scroll-mt-28 md:mt-20 lg:grid-cols-12 lg:gap-12"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.45, ease }}
-              className="lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-12"
-            >
-              <div className="lg:col-span-4">
-                <div className="mc lg:sticky lg:top-28">
-                  <p className="eyebrow">Sector</p>
-                  <h3 className="display mt-4 text-[34px] md:text-[44px]">{sector.name}</h3>
-                  <p className="mt-5 max-w-[420px] text-[16px] leading-[1.75] text-ink">{sector.intro}</p>
-                  {list.length > 0 && (
-                    <p className="mt-6 text-[13px] tracking-wide text-ink/70">
-                      {list.length} {list.length === 1 ? 'project' : 'projects'} shown
-                    </p>
-                  )}
-                  {sector.clients.length > 0 && (
-                    <div className="mt-8 border-t border-line pt-6">
-                      <p className="text-[11px] font-semibold tracking-[0.2em] text-taupe uppercase">Clients include</p>
-                      <p className="display mt-3 text-[20px] leading-snug text-charcoal">{sector.clients.join(' · ')}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-10 lg:col-span-8 lg:mt-0">
-                {list.length === 0 ? (
-                  <div className="rounded-[24px] border border-line bg-ivory p-8 md:p-12">
-                    <p className="display text-[30px] md:text-[36px]">Hospitality portfolio coming soon.</p>
-                    <p className="mt-4 max-w-[520px] text-[15.5px] leading-[1.75] text-ink">
-                      We are adding photographs of our hospitality work. To see references for a hotel, café or guest
-                      space, ask us and we will share them directly.
-                    </p>
-                    <a href={CONTACT_URL} className="btn btn-dark mt-8">
-                      Ask for hospitality references <ArrowRight size={16} strokeWidth={1.6} />
-                    </a>
-                  </div>
-                ) : (
-                  <>
-                    <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2">
-                      {visible.map((p, i) => {
-                        const index = projects.indexOf(p);
-                        // Odd counts: the first project spans both columns so the grid closes evenly.
-                        const feature = i === 0 && visible.length % 2 === 1;
-                        return (
-                          <motion.li
-                            key={p.slug}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: Math.min(i, 6) * 0.06, ease }}
-                            className={feature ? 'sm:col-span-2' : ''}
-                          >
-                            <button
-                              type="button"
-                              onClick={() => openProject(index)}
-                              className="group block w-full text-left"
-                              aria-label={`View project: ${p.title}`}
-                            >
-                              <div className="relative overflow-hidden rounded-[18px]">
-                                <Picture
-                                  name={p.cover}
-                                  alt={`${p.title}: ${p.space.toLowerCase()}`}
-                                  sizes={feature ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw'}
-                                  className={`${feature ? 'aspect-[16/9]' : 'aspect-[4/3]'} w-full`}
-                                  imgClassName="transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.05]"
-                                />
-                                <span className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-ivory/90 px-3 py-1.5 text-[10.5px] font-semibold tracking-[0.12em] text-charcoal uppercase backdrop-blur-sm">
-                                  <Images size={12} strokeWidth={1.8} /> {p.gallery.length}
-                                </span>
-                                <span className="absolute right-3 bottom-3 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-ivory text-charcoal opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                                  <ArrowUpRight size={18} strokeWidth={1.5} />
-                                </span>
-                              </div>
-                              <div className="mt-4 flex flex-col items-center gap-1 border-b border-line pb-3 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:text-left">
-                                <h4 className="display text-[21px] transition-colors duration-300 group-hover:text-bronze-deep md:text-[23px]">
-                                  {p.title}
-                                </h4>
-                                <span className="shrink-0 text-center text-[12px] sm:text-right tracking-wide text-ink/70">{p.space}</span>
-                              </div>
-                            </button>
-                          </motion.li>
-                        );
-                      })}
-                    </ul>
-                    {list.length > FIRST_BATCH && (
-                      <button
-                        type="button"
-                        onClick={() => setShowAll((v) => !v)}
-                        className="btn mt-10 w-full border border-charcoal text-charcoal hover:bg-charcoal hover:text-ivory sm:w-auto"
-                        aria-expanded={showAll}
-                      >
-                        {showAll ? 'Show fewer' : `Show all ${list.length} ${sector.name.toLowerCase()} projects`}
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
       </div>
 
       <AnimatePresence>
