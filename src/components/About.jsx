@@ -22,9 +22,6 @@ export default function About() {
               their furniture in our own factory and build them with our own site teams, across residential,
               commercial, retail, education and healthcare projects.
             </p>
-            <p className="mt-5 max-w-[540px] text-[15px] leading-[1.8] text-ink/80">
-              Led by founder {site.founder}, with one team accountable from the first site visit to handover.
-            </p>
           </Reveal>
         </div>
         <Parallax amount={7} className="aspect-[4/3] w-full lg:aspect-auto lg:min-h-[640px]">
