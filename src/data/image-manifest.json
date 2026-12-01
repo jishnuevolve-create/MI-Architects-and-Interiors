@@ -1068,5 +1068,17 @@
     "width": 1280,
     "height": 591,
     "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoYAAsAPu1iqU2ppaQiMAgBMB2JZQCdABRZTr4AAAD92QqEzKRCISejzq6qRQG66HJLyTIMWu9gAA=="
+  },
+  "photos/hero-lobby": {
+    "base": "/images/photos/hero-lobby",
+    "widths": [
+      480,
+      800,
+      1200,
+      1384
+    ],
+    "width": 1384,
+    "height": 691,
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYAAwAPu1kqU4ppaOiMAgBMB2JYwCdMoADUDKqbM7OSfehAAD0OqwwDMoc6/aquG2h8Yhd24Kr+eaOqFVxAIHZxb90naBIwFvFgAAA"
   }
 }

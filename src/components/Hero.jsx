@@ -24,12 +24,12 @@ export default function Hero() {
         >
           <motion.div className="h-full w-full origin-right" style={reduce ? undefined : { scale: imgScale }}>
             <Picture
-              name="work/double-height-residence/02"
-              alt="Double-height living room with stone feature walls, layered lighting and a full-height artwork"
+              name="photos/hero-lobby"
+              alt="Corporate lobby with a curved timber-slat ceiling, glass-walled meeting rooms and a stone reception desk"
               sizes="100vw"
               priority
               className="h-full w-full"
-              imgClassName="object-[70%_center] md:object-center"
+              imgClassName="object-[62%_center] md:object-center"
             />
           </motion.div>
         </motion.div>
