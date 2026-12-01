@@ -14,7 +14,7 @@ export default function Hero() {
 
   return (
     <section id="home" ref={ref} className="relative bg-ivory pt-[72px] md:pt-[84px]">
-      <div className="relative isolate flex min-h-[620px] items-center overflow-hidden md:min-h-[calc(100svh-84px)] lg:min-h-[640px]">
+      <div className="relative isolate flex min-h-[max(560px,calc(100svh-72px))] items-center overflow-hidden md:min-h-[max(600px,calc(100svh-84px))]">
         {/* Full-width photograph, faded into the page colour so the headline reads over it */}
         <motion.div
           className="absolute inset-0 -z-20"
