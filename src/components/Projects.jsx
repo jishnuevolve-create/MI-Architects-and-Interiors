@@ -1,28 +1,63 @@
-import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Images } from 'lucide-react';
 import Picture from './ui/Picture.jsx';
 import Reveal from './ui/Reveal.jsx';
 import ProjectDetail from './ProjectDetail.jsx';
 import { projects, projectsBySector, sectors } from '../data/projects.js';
 import { SECTOR_EVENT } from '../lib/sectorEvents.js';
-import { CONTACT_URL, PROJECTS_URL } from '../lib/links.js';
+import { CONTACT_URL } from '../lib/links.js';
 
 const HASH_PREFIX = '#project/';
 const FIRST_BATCH = 6;
 const ease = [0.22, 0.61, 0.36, 1];
 
-/** Sector cover: a photo, or a typographic panel while photos are being added. */
-function SectorCover({ sector, sizes, className = '' }) {
-  if (sector.cover) {
-    return <Picture name={sector.cover} alt="" sizes={sizes} className={className} eager />;
+const AUTO_MS = 6500; // time on each sector when the panels auto-advance
+
+/** Photos for a sector's slideshow: each project's cover, topped up from galleries (max 5). */
+function slidesFor(id) {
+  const list = projectsBySector(id);
+  const out = list.map((p) => p.cover);
+  for (let k = 1; out.length < 5 && list.some((p) => p.gallery[k]); k++) {
+    list.forEach((p) => p.gallery[k] && out.length < 5 && !out.includes(p.gallery[k]) && out.push(p.gallery[k]));
   }
+  return [...new Set(out)].slice(0, 5);
+}
+
+/** A sector's photos crossfading inside its panel, each with a slow zoom. */
+function SectorSlides({ sector, index, sizes, reduce }) {
+  const slides = slidesFor(sector.id);
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    if (reduce || slides.length < 2) return;
+    let timer;
+    // Stagger the panels so they don't all change at once.
+    const start = setTimeout(() => {
+      setN((v) => (v + 1) % slides.length);
+      timer = setInterval(() => setN((v) => (v + 1) % slides.length), 3600);
+    }, 1800 + index * 700);
+    return () => {
+      clearTimeout(start);
+      clearInterval(timer);
+    };
+  }, [reduce, slides.length, index]);
+
   return (
-    <div
-      aria-hidden="true"
-      className={`flex items-center justify-center bg-[radial-gradient(circle_at_30%_20%,#6b4c3b_0%,#4a3326_70%)] ${className}`}
-    >
-      <span className="display text-[64px] text-white/10 italic">{sector.name.slice(0, 1)}</span>
+    <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      {slides.map((name, i) => (
+        <div
+          key={name}
+          className="absolute inset-0 transition-[opacity,transform] ease-out"
+          style={{
+            opacity: i === n ? 1 : 0,
+            transform: `scale(${i === n ? 1.0 : 1.08})`,
+            transitionDuration: i === n ? '1100ms, 4200ms' : '1100ms, 1100ms',
+          }}
+        >
+          <Picture name={name} alt="" sizes={sizes} className="h-full w-full" eager={i === 0} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -32,12 +67,44 @@ export default function Projects({ onPage = false }) {
   const [active, setActive] = useState(sectors[0].id);
   const [showAll, setShowAll] = useState(onPage);
   const [openIndex, setOpenIndex] = useState(null);
+  const reduce = useReducedMotion();
+  const tabsRef = useRef(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const resumeRef = useRef(null);
+
+  // Auto-advance through the sectors on desktop while the panels are on screen.
+  const auto = !reduce && !paused && inView && openIndex === null;
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting && window.innerWidth >= 1024), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!auto) return;
+    const t = setTimeout(() => {
+      setActive((a) => sectors[(sectors.findIndex((s) => s.id === a) + 1) % sectors.length].id);
+      setShowAll(onPage);
+    }, AUTO_MS);
+    return () => clearTimeout(t);
+  }, [auto, active, onPage]);
+
+  // A visitor's own choice pauses the auto-advance for a while.
+  const holdAuto = (ms = 20000) => {
+    setPaused(true);
+    clearTimeout(resumeRef.current);
+    resumeRef.current = setTimeout(() => setPaused(false), ms);
+  };
+  useEffect(() => () => clearTimeout(resumeRef.current), []);
 
   const sector = sectors.find((s) => s.id === active);
   const list = projectsBySector(active);
   const visible = showAll ? list : list.slice(0, FIRST_BATCH);
 
   const choose = (id) => {
+    holdAuto();
     setActive(id);
     setShowAll(onPage);
     // Below the desktop layout the project list sits under the tiles: bring it into view.
@@ -111,18 +178,16 @@ export default function Projects({ onPage = false }) {
               From villas to clinics, the same studio draws the plans, makes the furniture and runs the site.
               Choose a sector to see the work.
             </p>
-            {!onPage && (
-              <a href={PROJECTS_URL} className="link-underline mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-espresso">
-                View all projects <ArrowRight size={15} strokeWidth={1.8} />
-              </a>
-            )}
           </Reveal>
         </div>
 
         {/* Sector selector — expanding image panels on desktop, a tile grid on smaller screens */}
         <div
+          ref={tabsRef}
           role="tablist"
           aria-label="Sectors"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => holdAuto(2500)}
           className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:mt-16 lg:flex lg:h-[440px] lg:gap-3"
         >
           {sectors.map((s, i) => {
@@ -152,13 +217,21 @@ export default function Projects({ onPage = false }) {
                     : 'lg:flex-1 lg:hover:flex-[1.35]'
                 }`}
               >
-                <SectorCover
+                <SectorSlides
                   sector={s}
+                  index={i}
+                  reduce={reduce}
                   sizes="(min-width: 1024px) 40vw, (min-width: 640px) 33vw, 50vw"
-                  className={`absolute inset-0 -z-10 h-full w-full transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
-                    isActive ? 'scale-100' : 'scale-[1.06] group-hover:scale-100'
-                  }`}
                 />
+                {/* Time left on this sector while auto-advancing */}
+                {isActive && auto && (
+                  <span
+                    key={active}
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 z-10 hidden h-[3px] bg-[#e2c393] lg:block"
+                    style={{ animation: `sector-progress ${AUTO_MS}ms linear forwards` }}
+                  />
+                )}
                 <span
                   aria-hidden="true"
                   className={`absolute inset-0 -z-10 transition-colors duration-700 ${
