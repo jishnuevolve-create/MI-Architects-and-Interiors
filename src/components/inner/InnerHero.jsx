@@ -26,19 +26,7 @@ export default function InnerHero({ index, page, title, accent, intro, image, im
           </motion.div>
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(36,25,19,0.45)_0%,rgba(36,25,19,0.05)_28%,rgba(36,25,19,0.45)_55%,rgba(30,21,16,0.94)_100%),linear-gradient(90deg,rgba(30,21,16,0.55)_0%,rgba(30,21,16,0)_65%)]" />
 
-          {/* Chapter mark */}
-          <motion.div
-            className="absolute top-7 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap text-white md:top-10 md:left-[max(40px,calc((100vw-1440px)/2+40px))] md:translate-x-0"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            <span className="display text-[34px] leading-none text-[#e2c393] md:text-[44px]">{index}</span>
-            <span className="h-px w-10 bg-white/50" />
-            <span className="text-[11px] font-semibold tracking-[0.28em] uppercase">{page}</span>
-          </motion.div>
-
-          <div className="mc container-x !max-w-[1440px] pt-24 pb-10 text-white md:pt-0 md:pb-14 lg:pb-16">
+          <div className="mc container-x !max-w-[1440px] pt-12 pb-10 text-white md:pt-0 md:pb-14 lg:pb-16">
             <motion.nav
               aria-label="Breadcrumb"
               className="mc-row flex items-center gap-1.5 text-[13px] text-white/70"
