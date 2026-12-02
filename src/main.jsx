@@ -7,6 +7,9 @@ import '@fontsource-variable/manrope';
 import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import './index.css';
 import App from './App.jsx';
+import { openWhatsAppInNewTab } from './lib/links.js';
+
+openWhatsAppInNewTab();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

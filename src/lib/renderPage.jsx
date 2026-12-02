@@ -8,6 +8,9 @@ import '@fontsource-variable/manrope';
 import '../index.css';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
+import { openWhatsAppInNewTab } from './links.js';
+
+openWhatsAppInNewTab();
 
 /** Mounts a page with the shared header, footer and motion settings. */
 export function renderPage(content) {

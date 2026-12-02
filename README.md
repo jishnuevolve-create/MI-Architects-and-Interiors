@@ -17,7 +17,7 @@ npm run preview   # serve the production build
 | Portfolio projects | `src/data/projects.js` |
 | Services | `src/data/services.js` |
 | Process steps, strengths, photo annotations, Instagram posts | `src/data/content.js` |
-| Form delivery | `src/lib/submitEnquiry.js` + `.env` |
+| Enquiry links (WhatsApp) | `src/lib/links.js` |
 | SEO tags and structured data | `index.html` |
 | Sections | `src/components/*.jsx` |
 
@@ -32,17 +32,11 @@ To add or replace one:
 
 A key that has no photo yet renders a clearly labelled placeholder instead of breaking.
 
-## Quotation form — must be set up before launch
+## Enquiries (WhatsApp)
 
-The form only shows the "Thank you" message when the email service confirms delivery.
-Choose one option and put it in a `.env` file (see `.env.example`):
-
-- **Web3Forms (recommended):** create a free access key at web3forms.com using the studio's
-  business email, then set `VITE_WEB3FORMS_KEY=...`.
-- **Formspree:** set `VITE_FORMSPREE_ID=...`.
-- **No key set:** the form posts to FormSubmit for `info.miarch@gmail.com`. The first enquiry
-  sends an activation email to that inbox; nothing is delivered until the link is clicked, and
-  visitors see an error (with the phone number and email) until then.
+There is no contact form. Every enquiry button ("Start Your Project", "Enquire on WhatsApp", the Contact
+menu link, "Plan a space like this" in a project gallery) opens a WhatsApp chat with a ready-written
+message. The number is `whatsapp` in `src/data/site.js`; the links are built in `src/lib/links.js`.
 
 ## Before launch
 

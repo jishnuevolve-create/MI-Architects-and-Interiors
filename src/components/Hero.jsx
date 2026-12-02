@@ -69,7 +69,7 @@ export default function Hero() {
                 Explore Projects <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" />
               </a>
               <a href={CONTACT_URL} className="btn border border-espresso/30 bg-ivory/60 text-espresso backdrop-blur-sm hover:bg-espresso hover:text-white">
-                Get a Free Quotation
+                Enquire on WhatsApp
               </a>
             </motion.div>
           </div>
