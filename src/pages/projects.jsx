@@ -22,6 +22,6 @@ renderPage(
       ]}
     />
     <ProjectsShowcase />
-    <SplitCta title="Seen a space you like?" accent="Let’s plan yours." image="photos/residence-lounge" />
+    <SplitCta title="Seen a space you like?" accent="Let’s plan yours." />
   </>,
 );

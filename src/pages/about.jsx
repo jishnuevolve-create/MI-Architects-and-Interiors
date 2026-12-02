@@ -26,6 +26,6 @@ renderPage(
     <Principles />
     <UnderOneRoof />
     <ClientWall />
-    <SplitCta image="work/double-height-residence/01" />
+    <SplitCta />
   </>,
 );

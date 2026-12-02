@@ -24,6 +24,6 @@ renderPage(
     <CapabilityChapters />
     <EngagementModels />
     <FilmFeature />
-    <SplitCta title="Not sure which scope you need?" accent="We’ll help you decide." image="film/materials" />
+    <SplitCta title="Not sure which scope you need?" accent="We’ll help you decide." />
   </>,
 );

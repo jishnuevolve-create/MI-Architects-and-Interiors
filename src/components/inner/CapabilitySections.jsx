@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, Check, Hammer, Layers, PencilRuler, Play } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDownRight, Check, Hammer, Layers, Pause, PencilRuler, Play, Volume2, VolumeX } from 'lucide-react';
 import Picture, { imageInfo } from '../ui/Picture.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import { services } from '../../data/services.js';
@@ -224,42 +224,81 @@ export function EngagementModels() {
 
 /** Full-width studio film. */
 export function FilmFeature() {
-  const [playing, setPlaying] = useState(false);
   const videoRef = useRef(null);
+  const reduce = useReducedMotion();
+  const [muted, setMuted] = useState(true);
+  const [paused, setPaused] = useState(false);
   const poster = imageInfo('film/aerial');
+
+  // Plays muted on a loop while on screen (browsers only autoplay without sound).
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || reduce) return;
+    const io = new IntersectionObserver(
+      ([e]) => (e.isIntersecting && !paused ? v.play().catch(() => {}) : v.pause()),
+      { threshold: 0.35 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduce, paused]);
+
+  const togglePlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      setPaused(false);
+      v.play().catch(() => {});
+    } else {
+      setPaused(true);
+      v.pause();
+    }
+  };
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (!v.muted) v.play().catch(() => {});
+  };
+  const isPaused = paused || reduce;
 
   return (
     <section>
-      <div>
-        <div className="relative overflow-hidden bg-charcoal">
-          <video
-            ref={videoRef}
-            className="aspect-[4/3] w-full object-cover sm:aspect-video"
-            src={asset('/media/miarq-film.mp4')}
-            poster={poster ? `${poster.base}-1920.webp` : undefined}
-            preload="none"
-            playsInline
-            controls={playing}
-            aria-label="Studio film: our campus, design studio and furniture factory"
-          />
-          {!playing && (
-            <button
-              type="button"
-              onClick={() => {
-                setPlaying(true);
-                requestAnimationFrame(() => videoRef.current?.play());
-              }}
-              className="group absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(36,25,19,0.25),rgba(36,25,19,0.75))] text-center text-white"
-              aria-label="Play the studio film (1 minute 22 seconds)"
-            >
-              <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-paper text-espresso transition-transform duration-500 group-hover:scale-110 md:h-28 md:w-28">
-                <span className="absolute inset-0 animate-ping rounded-full bg-paper/30 motion-reduce:animate-none" />
-                <Play size={30} strokeWidth={1.5} className="relative ml-1.5" fill="currentColor" />
-              </span>
-              <span className="mt-8 text-[11px] font-semibold tracking-[0.28em] text-white/80 uppercase">Watch the film · 1:22</span>
-              <span className="display mt-3 px-6 text-[30px] md:text-[48px]">See where it all gets made.</span>
-            </button>
-          )}
+      <div className="relative overflow-hidden bg-charcoal">
+        <video
+          ref={videoRef}
+          className="aspect-[4/3] w-full object-cover sm:aspect-video md:max-h-[86vh]"
+          src={asset('/media/miarq-film.mp4')}
+          poster={poster ? `${poster.base}-1920.webp` : undefined}
+          preload="metadata"
+          muted
+          loop
+          playsInline
+          aria-label="Studio film: our campus, design studio and furniture factory"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(180deg,rgba(36,25,19,0),rgba(36,25,19,0.7))]">
+          <div className="container-x !max-w-[1440px] pt-16 pb-6 text-white md:pb-10">
+            <span className="block text-[11px] font-semibold tracking-[0.24em] text-white/75 uppercase">Inside MiArq</span>
+            <span className="display mt-2 block text-[26px] md:text-[40px]">See where it all gets made.</span>
+          </div>
+        </div>
+        <div className="absolute right-4 bottom-4 flex gap-2 md:right-[max(40px,calc((100vw-1440px)/2+40px))] md:bottom-10">
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPaused ? 'Play the film' : 'Pause the film'}
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/90 text-espresso backdrop-blur-sm hover:bg-paper"
+          >
+            {isPaused ? <Play size={18} strokeWidth={1.8} className="ml-0.5" fill="currentColor" /> : <Pause size={18} strokeWidth={1.8} fill="currentColor" />}
+          </button>
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-paper/90 text-espresso backdrop-blur-sm hover:bg-paper"
+          >
+            {muted ? <VolumeX size={18} strokeWidth={1.8} /> : <Volume2 size={18} strokeWidth={1.8} />}
+          </button>
         </div>
       </div>
     </section>
