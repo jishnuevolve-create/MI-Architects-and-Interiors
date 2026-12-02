@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll } from 'framer-motion';
 import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import Logo from './ui/Logo.jsx';
-import { navLinks, site } from '../data/site.js';
+import { navLinks as allLinks, site } from '../data/site.js';
+
+// The header leaves out Contact: "Start Your Project" already opens the WhatsApp enquiry.
+const navLinks = allLinks.filter((l) => l.id !== 'contact');
 import { sectors } from '../data/projects.js';
 import { showSector } from '../lib/sectorEvents.js';
 import { CONTACT_URL, currentPage, pageLink } from '../lib/links.js';
