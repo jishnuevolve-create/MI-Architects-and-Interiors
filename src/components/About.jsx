@@ -1,37 +1,25 @@
 import { Award, Factory, Handshake, Users } from 'lucide-react';
-import Parallax from './ui/Parallax.jsx';
-import Picture from './ui/Picture.jsx';
 import Reveal from './ui/Reveal.jsx';
 import { site } from '../data/site.js';
 
 const factIcons = [Award, Handshake, Users, Factory];
 
-/** Full-width split: text on the left, a photograph running to the right edge, figures below. */
+/** Centred introduction with the company figures below. */
 export default function About() {
   return (
     <section id="about" className="bg-paper">
-      <div className="grid lg:grid-cols-2">
-        <div className="mc flex items-center px-5 py-16 md:px-10 md:py-24 lg:py-28 lg:pr-16 lg:pl-[max(40px,calc((100vw-1440px)/2+40px))]">
-          <Reveal className="max-w-[600px]">
-            <p className="eyebrow">About us</p>
-            <h2 className="display mt-5 text-[30px] md:text-[46px] lg:text-[44px] xl:text-[54px]">
-              Design-Led. <em className="block whitespace-nowrap text-bronze-deep">Execution-Driven.</em>
-            </h2>
-            <p className="mt-7 max-w-[540px] text-[16.5px] leading-[1.85] text-ink">
-              {site.name} is an integrated interiors and turnkey solutions company. We design spaces with intent, make
-              their furniture in our own factory and build them with our own site teams, across residential,
-              commercial, retail, education and healthcare projects.
-            </p>
-          </Reveal>
-        </div>
-        <Parallax amount={7} className="aspect-[4/3] w-full lg:aspect-auto lg:min-h-[640px]">
-          <Picture
-            name="work/stone-and-timber-home/01"
-            alt="Living room with a book-matched dark marble wall, warm wall lights and tan leather armchairs"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="h-full w-full"
-          />
-        </Parallax>
+      <div className="container-x !max-w-[1440px] py-20 text-center md:py-28 lg:py-32">
+        <Reveal className="mx-auto max-w-[860px]">
+          <p className="eyebrow justify-center">About us</p>
+          <h2 className="display mt-6 text-[32px] md:text-[50px] xl:text-[60px]">
+            Design-Led. <em className="block text-bronze-deep">Execution-Driven.</em>
+          </h2>
+          <p className="mx-auto mt-8 max-w-[720px] text-[16.5px] leading-[1.9] text-ink md:text-[18px]">
+            {site.name} is an integrated interiors and turnkey solutions company. We design spaces with intent, make
+            their furniture in our own factory and build them with our own site teams, across residential,
+            commercial, retail, education and healthcare projects.
+          </p>
+        </Reveal>
       </div>
 
       {/* Figures from the company profile */}
