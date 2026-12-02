@@ -46,7 +46,7 @@ export default function InnerHero({ index, page, title, accent, intro, image, im
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.1, delay: 0.25, ease }}
               >
-                {title}
+                {title}{' '}
                 {accent && <em className="block text-[#e2c393]">{accent}</em>}
               </motion.h1>
               {intro && (

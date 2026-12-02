@@ -243,7 +243,7 @@ export default function Projects({ onPage = false }) {
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-center gap-3 p-4 text-center md:p-5 lg:justify-between lg:text-left">
                   <span className="min-w-0">
                     <span
-                      className={`block text-[10px] font-semibold tracking-[0.22em] text-white/70 uppercase ${
+                      className={`block text-[11px] font-semibold tracking-[0.2em] text-white/80 uppercase ${
                         isActive ? '' : 'lg:hidden'
                       }`}
                     >

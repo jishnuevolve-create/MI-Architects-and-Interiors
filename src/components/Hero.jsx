@@ -49,7 +49,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease }}
             >
-              Spaces Designed <span className="whitespace-nowrap">with Purpose.</span>
+              Spaces Designed <span className="whitespace-nowrap">with Purpose.</span>{' '}
               <span className="font-accent mt-2 block text-[1.22em] leading-[1] font-medium text-bronze-deep italic">
                 Built with Precision.
               </span>
