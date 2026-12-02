@@ -5,7 +5,6 @@ import About from './components/About.jsx';
 import Capabilities from './components/Capabilities.jsx';
 import Projects from './components/Projects.jsx';
 import Manufacturing from './components/Manufacturing.jsx';
-import Process from './components/Process.jsx';
 import Clients from './components/Clients.jsx';
 import CtaBand from './components/CtaBand.jsx';
 import Footer from './components/Footer.jsx';
@@ -26,7 +25,6 @@ export default function App() {
         <Capabilities />
         <Projects />
         <Manufacturing />
-        <Process />
         <Clients />
         <CtaBand />
       </main>
