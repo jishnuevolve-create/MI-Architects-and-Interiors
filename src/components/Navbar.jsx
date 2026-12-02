@@ -58,8 +58,12 @@ export default function Navbar() {
     <>
       {/* Flat header in the page colour, so it reads as part of the hero; a hairline appears once scrolled. */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 bg-ivory transition-shadow duration-500 ${
-          scrolled || open ? 'shadow-[0_1px_0_var(--color-line)]' : ''
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
+          scrolled || open
+            ? 'bg-ivory shadow-[0_1px_0_var(--color-line)]'
+            : active === 'home'
+              ? 'bg-transparent' // see-through over the home hero photo
+              : 'bg-ivory'
         }`}
       >
         <nav aria-label="Main" className="container-x relative !max-w-[1440px] flex h-[72px] items-center justify-between md:h-[84px]">
