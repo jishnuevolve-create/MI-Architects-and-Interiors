@@ -18,7 +18,7 @@ const typeForSector = {
   health: 'Health / Clinic',
 };
 const budgets = ['Under ₹5 lakh', '₹5 – 10 lakh', '₹10 – 25 lakh', '₹25 – 50 lakh', 'Above ₹50 lakh', 'Not sure yet'];
-const contactMethods = ['Phone call', ...(site.whatsapp ? ['WhatsApp'] : []), 'Email'];
+const contactMethods = ['Phone call', ...(site.whatsapp ? ['WhatsApp'] : [])];
 
 const empty = {
   fullName: '',
@@ -39,7 +39,6 @@ function validate(v) {
   if (!digits) e.phone = 'Enter a phone number so we can reach you.';
   else if (digits.length < 10 || digits.length > 13) e.phone = 'Enter a valid phone number, e.g. 98765 43210.';
   if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Enter a valid email address, e.g. name@example.com.';
-  if (v.contactMethod === 'Email' && !v.email.trim()) e.email = 'Add your email address, as you prefer to be contacted by email.';
   if (!v.projectType) e.projectType = 'Choose the type of project.';
   if (v.location.trim().length < 2) e.location = 'Enter the city or area of the project.';
   if (!v.budget) e.budget = 'Choose an approximate budget, or "Not sure yet".';
@@ -220,7 +219,7 @@ export default function QuotationForm() {
                       <input id="phone" type="tel" inputMode="tel" className="field" autoComplete="tel"
                         placeholder="+91 98765 43210" value={values.phone} onChange={set('phone')} {...aria('phone')} />
                     </Field>
-                    <Field id="email" label="Email address" optional={values.contactMethod !== 'Email'} required={values.contactMethod === 'Email'} error={errors.email}>
+                    <Field id="email" label="Email address" optional error={errors.email}>
                       <input id="email" type="email" inputMode="email" className="field" autoComplete="email"
                         placeholder="name@example.com" value={values.email} onChange={set('email')} {...aria('email')} />
                     </Field>
