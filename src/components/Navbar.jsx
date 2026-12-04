@@ -8,7 +8,7 @@ import { navLinks as allLinks, site } from '../data/site.js';
 const navLinks = allLinks.filter((l) => l.id !== 'contact');
 import { sectors } from '../data/projects.js';
 import { showSector } from '../lib/sectorEvents.js';
-import { CONTACT_URL, currentPage, pageLink } from '../lib/links.js';
+import { FORM_URL, currentPage, pageLink } from '../lib/links.js';
 
 const hrefFor = (id) => pageLink(id);
 
@@ -141,7 +141,7 @@ export default function Navbar() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <a href={CONTACT_URL} className="btn btn-dark hidden !min-h-[48px] !rounded-full !px-6 !text-[14px] sm:inline-flex">
+            <a href={FORM_URL} className="btn btn-dark hidden !min-h-[48px] !rounded-full !px-6 !text-[14px] sm:inline-flex">
               Start Your Project <ArrowRight size={15} strokeWidth={1.8} className="btn-arrow" />
             </a>
             <button
@@ -196,7 +196,7 @@ export default function Navbar() {
                   ))}
               </ul>
               <div className="mt-auto space-y-3 pt-10">
-                <a href={CONTACT_URL} onClick={() => setOpen(false)} className="btn btn-dark w-full">
+                <a href={FORM_URL} onClick={() => setOpen(false)} className="btn btn-dark w-full">
                   Start Your Project <ArrowRight size={16} strokeWidth={1.8} />
                 </a>
                 <a href={site.phones[0].href} className="btn w-full border border-line text-charcoal">

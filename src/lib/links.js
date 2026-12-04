@@ -4,12 +4,16 @@ import { whatsappLink } from '../data/site.js';
  * Pages of the site. Each lives in its own folder under the base path:
  *   home -> <base>   about -> <base>about/   capabilities -> <base>capabilities/
  *   projects -> <base>projects/
- * Enquiries go to WhatsApp (there is no contact page or form).
+ *   contact -> <base>contact/  (quotation form; reached from the header's Start Your Project)
+ * Every other enquiry button goes to WhatsApp.
  * The base path is "/" on a normal domain and "/<repo>/" on GitHub Pages.
  */
 const BASE = import.meta.env.BASE_URL;
 
-export const PAGES = ['about', 'capabilities', 'projects'];
+export const PAGES = ['about', 'capabilities', 'projects', 'contact'];
+
+/** The quotation form page. Only the header's "Start Your Project" button links here. */
+export const FORM_URL = `${BASE}contact/`;
 
 /** WhatsApp chat with a ready-written enquiry. Every "Start your project"-style button uses this. */
 export const ENQUIRY_URL = whatsappLink("Hello MiArq Spaces, I'd like to discuss a project.");
@@ -32,7 +36,7 @@ export const homeLink = (id) => `${BASE}#${id}`;
 /** Projects page opened on one sector. */
 export const sectorLink = (id) => `${PROJECTS_URL}?sector=${encodeURIComponent(id)}`;
 
-/** Id of the page being viewed: "home", "about", "capabilities" or "projects". */
+/** Id of the page being viewed: "home", "about", "capabilities", "projects" or "contact". */
 export function currentPage() {
   const rest = window.location.pathname.slice(BASE.length).replace(/\/+$/, '');
   return PAGES.includes(rest) ? rest : 'home';
