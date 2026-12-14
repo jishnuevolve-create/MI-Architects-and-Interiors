@@ -1,40 +1,35 @@
 import { whatsappLink } from '../data/site.js';
 
 /**
- * Pages of the site. Each lives in its own folder under the base path:
+ * Every link inside the site is built here, so page addresses live in one place.
+ *
+ * Pages each live in their own folder under the base path:
  *   home -> <base>   about -> <base>about/   capabilities -> <base>capabilities/
- *   projects -> <base>projects/
- *   contact -> <base>contact/  (quotation form; reached from the header's Start Your Project)
- * Every other enquiry button goes to WhatsApp.
+ *   projects -> <base>projects/   contact -> <base>contact/ (the quotation form)
  * The base path is "/" on a normal domain and "/<repo>/" on GitHub Pages.
+ *
+ * Enquiries: only the header's "Start Your Project" opens the form (FORM_URL).
+ * Every other enquiry button, and the footer's Contact link, opens WhatsApp (WHATSAPP_URL).
  */
 const BASE = import.meta.env.BASE_URL;
 
 export const PAGES = ['about', 'capabilities', 'projects', 'contact'];
 
-/** The quotation form page. Only the header's "Start Your Project" button links here. */
+/** The quotation form page. */
 export const FORM_URL = `${BASE}contact/`;
 
-/** WhatsApp chat with a ready-written enquiry. Every "Start your project"-style button uses this. */
-export const ENQUIRY_URL = whatsappLink("Hello MiArq Spaces, I'd like to discuss a project.");
+/** WhatsApp chat with a ready-written enquiry. */
+export const WHATSAPP_URL = whatsappLink("Hello MiArq Spaces, I'd like to discuss a project.");
 
-/** Enquiry about a particular project, e.g. from a project's gallery. */
+/** WhatsApp enquiry about one project, e.g. from a project's gallery. */
 export const contactLink = ({ project } = {}) =>
-  project ? whatsappLink(`Hello MiArq Spaces, I'd like a space like your "${project}" project.`) : ENQUIRY_URL;
+  project ? whatsappLink(`Hello MiArq Spaces, I'd like a space like your "${project}" project.`) : WHATSAPP_URL;
 
-/** Kept for existing imports: the enquiry link. */
-export const CONTACT_URL = ENQUIRY_URL;
-
-/** URL of a page by id ("home" for the home page, "contact" for the WhatsApp enquiry). */
-export const pageLink = (id) => (id === 'home' ? BASE : id === 'contact' ? ENQUIRY_URL : `${BASE}${id}/`);
-
-export const PROJECTS_URL = pageLink('projects');
-
-/** Link to a section of the home page; works from any page. */
-export const homeLink = (id) => `${BASE}#${id}`;
+/** Address of a page by id. "contact" here means the WhatsApp enquiry (used by the footer). */
+export const pageLink = (id) => (id === 'home' ? BASE : id === 'contact' ? WHATSAPP_URL : `${BASE}${id}/`);
 
 /** Projects page opened on one sector. */
-export const sectorLink = (id) => `${PROJECTS_URL}?sector=${encodeURIComponent(id)}`;
+export const sectorLink = (id) => `${BASE}projects/?sector=${encodeURIComponent(id)}`;
 
 /** Id of the page being viewed: "home", "about", "capabilities", "projects" or "contact". */
 export function currentPage() {

@@ -21,7 +21,7 @@ fs.mkdirSync(outRoot, { recursive: true });
 const manifest = {};
 
 // Folders to convert. "work/<project>" holds the sector portfolio, one folder per project.
-const folders = ['photos', 'instagram', 'film'];
+const folders = ['photos', 'film'];
 const workDir = path.join(srcRoot, 'work');
 if (fs.existsSync(workDir)) {
   for (const p of fs.readdirSync(workDir)) {

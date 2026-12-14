@@ -1,24 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll } from 'framer-motion';
-import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, Menu, Phone, X } from 'lucide-react';
 import Logo from './ui/Logo.jsx';
 import { navLinks as allLinks, site } from '../data/site.js';
+import { FORM_URL, currentPage, pageLink } from '../lib/links.js';
 
 // The header leaves out Contact: "Start Your Project" already opens the quotation form.
 const navLinks = allLinks.filter((l) => l.id !== 'contact');
-import { sectors } from '../data/projects.js';
-import { showSector } from '../lib/sectorEvents.js';
-import { FORM_URL, currentPage, pageLink } from '../lib/links.js';
-
-const hrefFor = (id) => pageLink(id);
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  // The menu item for the page being viewed.
-  const active = currentPage();
-  const [open, setOpen] = useState(false);
-  const [sectorsOpen, setSectorsOpen] = useState(false);
-  const dropRef = useRef(null);
+  const [open, setOpen] = useState(false); // mobile menu
+  const active = currentPage(); // the menu item for the page being viewed
   const { scrollYProgress } = useScroll();
 
   useEffect(() => {
@@ -28,31 +21,13 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // While the mobile menu is open: stop the page scrolling behind it; Escape closes it.
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        setSectorsOpen(false);
-      }
-    };
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
-
-  // Close the sectors menu on outside click.
-  useEffect(() => {
-    if (!sectorsOpen) return;
-    const onDown = (e) => !dropRef.current?.contains(e.target) && setSectorsOpen(false);
-    document.addEventListener('pointerdown', onDown);
-    return () => document.removeEventListener('pointerdown', onDown);
-  }, [sectorsOpen]);
-
-  const pickSector = (id) => {
-    setSectorsOpen(false);
-    setOpen(false);
-    showSector(id);
-  };
 
   return (
     <>
@@ -70,53 +45,10 @@ export default function Navbar() {
           <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
             {navLinks.map((l) => {
               const isActive = active === l.id;
-              if (l.id === 'sectors') {
-                return (
-                  <li key={l.id} ref={dropRef} className="relative">
-                    <button
-                      type="button"
-                      aria-expanded={sectorsOpen}
-                      aria-haspopup="true"
-                      onClick={() => setSectorsOpen((v) => !v)}
-                      className={`relative flex items-center gap-1 py-2 text-[14.5px] font-medium transition-colors ${
-                        isActive ? 'text-charcoal' : 'text-ink hover:text-charcoal'
-                      }`}
-                    >
-                      {l.label}
-                      <ChevronDown size={14} strokeWidth={2} className={`transition-transform ${sectorsOpen ? 'rotate-180' : ''}`} />
-                      {isActive && <motion.span layoutId="nav-active" className="absolute -bottom-0.5 left-0 h-[2px] w-full bg-bronze" />}
-                    </button>
-                    <AnimatePresence>
-                      {sectorsOpen && (
-                        <motion.ul
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 6 }}
-                          transition={{ duration: 0.2 }}
-                          className="absolute top-full left-1/2 mt-3 w-56 -translate-x-1/2 overflow-hidden rounded-xl border border-line bg-paper py-2 shadow-[0_20px_50px_-20px_rgba(42,33,27,0.4)]"
-                        >
-                          {sectors.map((s) => (
-                            <li key={s.id}>
-                              <button
-                                type="button"
-                                onClick={() => pickSector(s.id)}
-                                className="flex w-full items-center justify-between px-5 py-2.5 text-left text-[14px] text-ink hover:bg-ivory hover:text-charcoal"
-                              >
-                                {s.name}
-                                <ArrowRight size={14} strokeWidth={1.6} className="text-bronze" />
-                              </button>
-                            </li>
-                          ))}
-                        </motion.ul>
-                      )}
-                    </AnimatePresence>
-                  </li>
-                );
-              }
               return (
                 <li key={l.id}>
                   <a
-                    href={hrefFor(l.id)}
+                    href={pageLink(l.id)}
                     aria-current={isActive ? 'true' : undefined}
                     className={`relative py-2 text-[14.5px] font-medium transition-colors ${
                       isActive ? 'text-charcoal' : 'text-ink hover:text-charcoal'
@@ -174,9 +106,7 @@ export default function Navbar() {
           >
             <div className="flex min-h-full flex-col px-6 pt-3 pb-6">
               <ul>
-                {navLinks
-                  .filter((l) => l.id !== 'sectors')
-                  .map((l, i) => (
+                {navLinks.map((l, i) => (
                     <motion.li
                       key={l.id}
                       initial={{ opacity: 0, y: 10 }}
@@ -184,7 +114,7 @@ export default function Navbar() {
                       transition={{ delay: 0.04 + i * 0.04 }}
                       className="border-b border-line"
                     >
-                      <a href={hrefFor(l.id)} onClick={() => setOpen(false)} className="display flex items-center justify-between py-4 text-[26px]">
+                      <a href={pageLink(l.id)} onClick={() => setOpen(false)} className="display flex items-center justify-between py-4 text-[26px]">
                         {l.label}
                         <ArrowRight size={18} strokeWidth={1.4} className="text-bronze" />
                       </a>

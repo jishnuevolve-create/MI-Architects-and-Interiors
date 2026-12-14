@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Picture from './ui/Picture.jsx';
-import { CONTACT_URL } from '../lib/links.js';
+import { WHATSAPP_URL } from '../lib/links.js';
 
 const ease = [0.22, 0.61, 0.36, 1];
 
@@ -71,7 +71,7 @@ export default function Hero() {
               <a href="#projects" className="btn btn-dark">
                 Explore Projects <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" />
               </a>
-              <a href={CONTACT_URL} className="btn border border-espresso/30 bg-ivory/60 text-espresso backdrop-blur-sm hover:bg-espresso hover:text-white">
+              <a href={WHATSAPP_URL} className="btn border border-espresso/30 bg-ivory/60 text-espresso backdrop-blur-sm hover:bg-espresso hover:text-white">
                 Enquire on WhatsApp
               </a>
             </motion.div>

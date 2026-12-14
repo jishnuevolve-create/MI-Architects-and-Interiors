@@ -1,7 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react';
 import Reveal from '../ui/Reveal.jsx';
 import { site } from '../../data/site.js';
-import { CONTACT_URL } from '../../lib/links.js';
+import { WHATSAPP_URL } from '../../lib/links.js';
 
 /** Closing invitation for inner pages: centred text on a full-width espresso band. */
 export default function SplitCta({ title = 'Have a space in mind?', accent = 'Let’s build it together.' }) {
@@ -17,7 +17,7 @@ export default function SplitCta({ title = 'Have a space in mind?', accent = 'Le
             Share your requirement and our team will get in touch with a tailored plan, timeline and estimate.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href={CONTACT_URL} className="btn !rounded-full bg-paper text-espresso hover:bg-ivory">
+            <a href={WHATSAPP_URL} className="btn !rounded-full bg-paper text-espresso hover:bg-ivory">
               Start Your Project <ArrowRight size={16} strokeWidth={1.8} className="btn-arrow" />
             </a>
             <a href={site.phones[0].href} className="btn !rounded-full border border-white/30 text-white hover:bg-white/10">

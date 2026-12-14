@@ -5,7 +5,7 @@ import Picture, { imageInfo } from '../ui/Picture.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import { services } from '../../data/services.js';
 import { asset } from '../../lib/asset.js';
-import { CONTACT_URL } from '../../lib/links.js';
+import { WHATSAPP_URL } from '../../lib/links.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 const slug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
@@ -208,7 +208,7 @@ export function EngagementModels() {
                   ))}
                 </ul>
                 <a
-                  href={CONTACT_URL}
+                  href={WHATSAPP_URL}
                   className={`btn mt-9 !rounded-full ${m.featured ? 'bg-paper text-espresso hover:bg-ivory' : 'border border-espresso/30 text-espresso hover:bg-espresso hover:text-white'}`}
                 >
                   Enquire

@@ -5,8 +5,7 @@ import Picture from './ui/Picture.jsx';
 import Reveal from './ui/Reveal.jsx';
 import ProjectDetail from './ProjectDetail.jsx';
 import { projects, projectsBySector, sectors } from '../data/projects.js';
-import { SECTOR_EVENT } from '../lib/sectorEvents.js';
-import { CONTACT_URL, sectorLink } from '../lib/links.js';
+import { WHATSAPP_URL, sectorLink } from '../lib/links.js';
 
 const HASH_PREFIX = '#project/';
 const FIRST_BATCH = 6;
@@ -126,7 +125,7 @@ export default function Projects({ onPage = false }) {
     history.replaceState(null, '', '#projects');
   }, []);
 
-  // Arriving from another page with ?sector=<id> (header Sectors menu).
+  // A link with ?sector=<id> opens on that sector.
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('sector');
     if (id && sectors.some((s) => s.id === id)) {
@@ -136,17 +135,6 @@ export default function Projects({ onPage = false }) {
       setTimeout(land, 350);
       setTimeout(land, 900); // again once photos above have taken their space
     }
-  }, []);
-
-  // Sector picked elsewhere on the page (hero strip, sector tiles, header menu).
-  useEffect(() => {
-    const onSector = (e) => {
-      if (!e.detail?.id) return;
-      setActive(e.detail.id);
-      setShowAll(onPage);
-    };
-    window.addEventListener(SECTOR_EVENT, onSector);
-    return () => window.removeEventListener(SECTOR_EVENT, onSector);
   }, []);
 
   // Shared links such as /#project/garden-villa open that project and its sector.
