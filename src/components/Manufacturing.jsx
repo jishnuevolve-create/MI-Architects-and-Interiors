@@ -69,7 +69,7 @@ export default function Manufacturing() {
           <Reveal className="mc lg:col-span-5">
             <p className="eyebrow">Manufacturing</p>
             <h2 className="display mt-5 text-[34px] md:text-[44px] xl:text-[48px]">
-              Built for <em className="text-bronze-deep">Precision &amp; Scale.</em>
+              Built for <em className="text-bronze-deep">Precision and Scale.</em>
             </h2>
             <p className="mt-6 text-[15.5px] leading-[1.8] text-ink">
               Our own modular furniture facility gives us control over quality, finish and timelines, from a single
