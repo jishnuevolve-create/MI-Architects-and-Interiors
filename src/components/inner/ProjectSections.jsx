@@ -9,17 +9,6 @@ import { projects, sectorName, sectors } from '../../data/projects.js';
 const HASH_PREFIX = '#project/';
 const ease = [0.22, 0.61, 0.36, 1];
 
-/* Repeating editorial rhythm for the gallery (desktop): wide, narrow, then three across. */
-const rhythm = [
-  { span: 'lg:col-span-7', ratio: 'aspect-[4/3] lg:aspect-[16/11]' },
-  { span: 'lg:col-span-5', ratio: 'aspect-[4/3] lg:aspect-[4/5]' },
-  { span: 'lg:col-span-4', ratio: 'aspect-[4/3] lg:aspect-[4/5]' },
-  { span: 'lg:col-span-4', ratio: 'aspect-[4/3] lg:aspect-[4/5]' },
-  { span: 'lg:col-span-4', ratio: 'aspect-[4/3] lg:aspect-[4/5]' },
-  { span: 'lg:col-span-5', ratio: 'aspect-[4/3] lg:aspect-[4/5]' },
-  { span: 'lg:col-span-7', ratio: 'aspect-[4/3] lg:aspect-[16/11]' },
-];
-
 /** Projects page: one state for the spotlight, the gallery and the project viewer. */
 export default function ProjectsShowcase() {
   const [filter, setFilter] = useState('all');
@@ -121,7 +110,7 @@ function Spotlight({ onOpen }) {
   );
 }
 
-/** Full portfolio: sticky sector filter and an editorial grid. */
+/** Full portfolio: sticky sector filter and an even grid (every card the same shape, titles aligned). */
 function Gallery({ filter, setFilter, onOpen }) {
   const list = useMemo(() => (filter === 'all' ? projects : projects.filter((p) => p.sector === filter)), [filter]);
   const chips = [{ id: 'all', name: 'All projects' }, ...sectors];
@@ -172,10 +161,9 @@ function Gallery({ filter, setFilter, onOpen }) {
             </div>
           </div>
 
-          <motion.ul layout className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
+          <motion.ul layout className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout" initial={false}>
               {list.map((p, i) => {
-                const r = rhythm[i % rhythm.length];
                 const index = projects.indexOf(p);
                 return (
                   <motion.li
@@ -185,15 +173,15 @@ function Gallery({ filter, setFilter, onOpen }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.97 }}
                     transition={{ duration: 0.55, delay: Math.min(i, 6) * 0.04, ease }}
-                    className={r.span}
+                    className="flex"
                   >
-                    <button type="button" onClick={() => onOpen(index)} className="group block w-full text-left" aria-label={`View project: ${p.title}`}>
+                    <button type="button" onClick={() => onOpen(index)} className="group flex w-full flex-col text-left" aria-label={`View project: ${p.title}`}>
                       <div className="relative overflow-hidden rounded-[22px]">
                         <Picture
                           name={p.cover}
                           alt={`${p.title}: ${p.space.toLowerCase()}`}
-                          sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
-                          className={`${r.ratio} w-full`}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="aspect-[4/3] w-full"
                           imgClassName="transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.05]"
                         />
                         <span className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(36,25,19,0.65))] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -204,13 +192,13 @@ function Gallery({ filter, setFilter, onOpen }) {
                           <ArrowUpRight size={18} strokeWidth={1.6} />
                         </span>
                       </div>
-                      <div className="mt-4 flex flex-col items-center gap-2 text-center sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:text-left">
-                        <div>
-                          <h3 className="display text-[22px] text-charcoal transition-colors group-hover:text-bronze-deep md:text-[26px]">{p.title}</h3>
-                          <p className="mt-1 text-[13.5px] text-ink/75">{p.space}</p>
+                      <div className="mt-5 flex items-start justify-between gap-4 border-t border-line pt-4 max-sm:flex-col max-sm:items-center max-sm:text-center">
+                        <div className="min-w-0">
+                          <h3 className="display text-[21px] leading-[1.25] text-charcoal transition-colors group-hover:text-bronze-deep md:text-[23px]">{p.title}</h3>
+                          <p className="mt-1.5 text-[13.5px] text-ink/75">{p.space}</p>
                         </div>
-                        <span className="flex shrink-0 items-center gap-1.5 text-[12.5px] text-taupe">
-                          <Images size={13} strokeWidth={1.7} /> {p.gallery.length}
+                        <span className="flex shrink-0 items-center gap-1.5 pt-1.5 text-[12.5px] text-taupe">
+                          <Images size={13} strokeWidth={1.7} /> {p.gallery.length} photos
                         </span>
                       </div>
                     </button>
