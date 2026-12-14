@@ -5,6 +5,8 @@ import '@fontsource/libre-caslon-text/latin-400.css';
 import '@fontsource/libre-caslon-text/latin-400-italic.css';
 import '@fontsource/libre-caslon-text/latin-700.css';
 import '@fontsource-variable/manrope';
+// Accent face for short emphasised lines (e.g. "Built with Precision."). Browsers only download it on pages that use it.
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
 import '../index.css';
 import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
@@ -12,7 +14,7 @@ import { openWhatsAppInNewTab } from './links.js';
 
 openWhatsAppInNewTab();
 
-/** Mounts a page with the shared header, footer and motion settings. */
+/** Mounts a page with the shared header, footer, fonts and motion settings. Every page starts here. */
 export function renderPage(content) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
