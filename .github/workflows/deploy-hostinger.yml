@@ -41,6 +41,19 @@ jobs:
       # Page shown for addresses that do not exist (see public/.htaccess).
       - run: cp dist/index.html dist/404.html
 
+      # Clear message if a secret is missing (values are never printed).
+      - name: Check the FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=0
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::$name is missing. Add it under Settings > Secrets and variables > Actions > Repository secrets."; missing=1; else echo "$name is set"; fi
+          done
+          exit $missing
+
       - name: Upload to Hostinger
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
