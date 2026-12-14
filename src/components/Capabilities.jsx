@@ -6,7 +6,7 @@ import { services } from '../data/services.js';
 const icons = {
   'Design & Planning': PencilRuler,
   'Turnkey Execution': HardHat,
-  'Modular Manufacturing': Factory,
+  'Modular Furniture': Factory,
   'Project Management': ClipboardList,
   'Building Services': Zap,
   'Custom Furniture': Armchair,

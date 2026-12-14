@@ -16,7 +16,7 @@ export const services = [
     image: 'work/garden-villa/01',
   },
   {
-    title: 'Modular Manufacturing',
+    title: 'Modular Furniture',
     description: 'Kitchens, wardrobes and custom furniture made on CNC, edge-banding and multi-boring machines.',
     includes: ['Modular kitchens', 'Wardrobes and storage', 'CNC, edge-banding and multi-boring', 'Fitted by our own teams'],
     image: 'photos/modular-kitchen',

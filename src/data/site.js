@@ -53,7 +53,7 @@ export const site = {
   clients: [
     'Asian Paints', 'Voltas', 'CBRE', 'Hitachi Energy', 'Calvin Klein', 'Pandora',
     'French Connection', 'OYO', 'Indian Potash Limited', 'Sanjivani Hospital',
-    'Sahjanand Group', 'Flourish', 'LOFY', 'M.Ewin', 'Chandni',
+    'Sahjanand Group', 'Flourish', 'LOFY', 'Home Versity', 'Laundry Post',
   ],
 };
 
