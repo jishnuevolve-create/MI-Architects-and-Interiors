@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         // One HTML page per folder: home, about/, capabilities/, projects/, contact/.
         input: {
-          main: resolve(import.meta.dirname, 'index.html'),
+          home: resolve(import.meta.dirname, 'index.html'),
           ...Object.fromEntries(
             ['about', 'capabilities', 'projects', 'contact'].map((p) => [p, resolve(import.meta.dirname, `${p}/index.html`)]),
           ),

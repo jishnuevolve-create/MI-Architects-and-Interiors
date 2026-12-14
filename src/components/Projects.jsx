@@ -61,10 +61,10 @@ function SectorSlides({ sector, index, sizes, reduce }) {
   );
 }
 
-/** `onPage`: shown on the Projects page (all projects listed, no link to itself). */
-export default function Projects({ onPage = false }) {
+/** Home page Projects section: sector panels that rotate, each opening its projects. */
+export default function Projects() {
   const [active, setActive] = useState(sectors[0].id);
-  const [showAll, setShowAll] = useState(onPage);
+  const [showAll, setShowAll] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
   const reduce = useReducedMotion();
   const tabsRef = useRef(null);
@@ -85,10 +85,10 @@ export default function Projects({ onPage = false }) {
     if (!auto) return;
     const t = setTimeout(() => {
       setActive((a) => sectors[(sectors.findIndex((s) => s.id === a) + 1) % sectors.length].id);
-      setShowAll(onPage);
+      setShowAll(false);
     }, AUTO_MS);
     return () => clearTimeout(t);
-  }, [auto, active, onPage]);
+  }, [auto, active]);
 
   // A visitor's own choice pauses the auto-advance for a while.
   const holdAuto = (ms = 20000) => {
