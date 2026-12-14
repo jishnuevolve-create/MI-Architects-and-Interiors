@@ -2,8 +2,7 @@ import { site } from '../../data/site.js';
 import { asset } from '../../lib/asset.js';
 
 /**
- * The studio's supplied monogram (made transparent, not redrawn) beside the company name
- * set in type. Replace with the final MiArq Spaces logo file when it is available.
+ * The MIARQ wordmark (Concept 02 from the logo presentation), recoloured only.
  * `tone`: "dark" for light backgrounds, "light" for dark ones. `tagline` adds the
  * "Design · Build · Manufacture" line on wide screens.
  */
@@ -12,20 +11,12 @@ export default function Logo({ tone = 'dark', tagline = false, className = '' })
   return (
     <span className={`flex items-center ${className}`}>
       <img
-        src={asset(light ? '/brand/logo-mark-light.png' : '/brand/logo-mark-dark.png')}
+        src={asset(light ? '/brand/logo-light.png' : '/brand/logo-dark.png')}
         alt=""
-        width="49"
-        height="52"
-        className="h-[34px] w-auto md:h-[40px]"
+        width="512"
+        height="96"
+        className="h-[24px] w-auto md:h-[28px]"
       />
-      <span className="ml-2.5 flex flex-col leading-none">
-        <span className={`display text-[24px] font-bold tracking-[-0.01em] md:text-[28px] ${light ? 'text-[#d9b98a]' : 'text-bronze'}`}>
-          MiArq
-        </span>
-        <span className={`mt-1 text-[9px] font-semibold tracking-[0.62em] uppercase ${light ? 'text-white/80' : 'text-bronze-deep'}`}>
-          Spaces
-        </span>
-      </span>
       {tagline && (
         <span
           className={`ml-6 hidden border-l pl-6 text-[10.5px] font-semibold tracking-[0.24em] uppercase xl:block ${

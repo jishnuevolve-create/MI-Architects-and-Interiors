@@ -9,6 +9,7 @@
 import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildBrand } from './brand.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const srcRoot = path.join(root, 'assets-src');
@@ -62,47 +63,5 @@ for (const folder of folders) {
 fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 
-// Brand: make transparent dark + light versions of the supplied logo (no redrawing).
-const logoSrc = path.join(srcRoot, 'brand', 'logo-original.png');
-if (fs.existsSync(logoSrc)) {
-  const brandOut = path.join(root, 'public', 'brand');
-  fs.mkdirSync(brandOut, { recursive: true });
-  const trimmed = await sharp(logoSrc).flatten({ background: '#ffffff' }).trim({ threshold: 20 }).toBuffer();
-  const { data, info } = await sharp(trimmed).greyscale().raw().toBuffer({ resolveWithObject: true });
-  const makeVariant = async (rgb, file) => {
-    const px = Buffer.alloc(info.width * info.height * 4);
-    for (let i = 0; i < info.width * info.height; i++) {
-      px[i * 4] = rgb[0];
-      px[i * 4 + 1] = rgb[1];
-      px[i * 4 + 2] = rgb[2];
-      px[i * 4 + 3] = 255 - data[i]; // dark ink -> opaque, white paper -> transparent
-    }
-    await sharp(px, { raw: { width: info.width, height: info.height, channels: 4 } })
-      .png()
-      .toFile(path.join(brandOut, file));
-  };
-  await makeVariant([36, 37, 34], 'logo-dark.png');
-  await makeVariant([255, 255, 255], 'logo-light.png');
-  // Monogram only (left part of the logo), used beside the typeset company name.
-  const markWidth = Math.round(info.height * 0.95);
-  for (const tone of ['dark', 'light']) {
-    await sharp(path.join(brandOut, `logo-${tone}.png`))
-      .extract({ left: 0, top: 0, width: Math.min(markWidth, info.width), height: info.height })
-      .trim()
-      .png()
-      .toFile(path.join(brandOut, `logo-mark-${tone}.png`));
-  }
-  // Favicon: the monogram on ivory.
-  await sharp(trimmed)
-    .extract({ left: 0, top: 0, width: Math.min(markWidth, info.width), height: info.height })
-    .resize(64, 64, { fit: 'contain', background: '#F7F5F0' })
-    .flatten({ background: '#F7F5F0' })
-    .png()
-    .toFile(path.join(brandOut, 'favicon.png'));
-  // Social share image from the hero photograph.
-  await sharp(path.join(srcRoot, 'photos', 'residence-lounge.jpg'))
-    .resize(1200, 630, { fit: 'cover', position: 'centre' })
-    .jpeg({ quality: 82 })
-    .toFile(path.join(brandOut, 'og-image.jpg'));
-  console.log(`logo ${info.width}x${info.height}`);
-}
+// Brand: logo, favicon and link-preview image.
+await buildBrand();

@@ -43,7 +43,7 @@ message. The number is `whatsapp` in `src/data/site.js`; the links are built in 
 - Set `SITE_URL` (e.g. `https://www.your-domain.com`) so `sitemap.xml`, `robots.txt`, canonical
   and Open Graph URLs are generated with the real domain.
 - Set `whatsapp` in `src/data/site.js` to show the WhatsApp buttons.
-- Replace `assets-src/brand/logo-original.png` with a high-resolution or SVG logo and run `npm run images`.
+- The logo master is `assets-src/brand/miarq-wordmark.png` (Concept 02 from the logo presentation, white on transparent). Run `node scripts/brand.mjs` to regenerate the logo, favicon and link-preview files.
 - Review the figures and client names in `src/data/site.js` (taken from the company profile).
 
 ## Deploying
