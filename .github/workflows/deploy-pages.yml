@@ -1,4 +1,5 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
+# Builds the site and publishes a backup copy to GitHub Pages on every push to main.
+# The main site is miarqspaces.com (see deploy-hostinger.yml).
 # One-time setup: repo Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
@@ -36,7 +37,8 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          # The real address, so search engines treat miarqspaces.com as the main copy.
+          SITE_URL: https://miarqspaces.com
           # Optional: add these as repository secrets to deliver quotation enquiries by email.
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
           VITE_FORMSPREE_ID: ${{ secrets.VITE_FORMSPREE_ID }}

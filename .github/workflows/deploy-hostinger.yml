@@ -1,0 +1,53 @@
+# Builds the site for https://miarqspaces.com and uploads it to Hostinger on every push to main.
+# Uses three repository secrets (Settings -> Secrets and variables -> Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD  - the Hostinger FTP account whose folder is public_html.
+# Only changed files are uploaded. Email and DNS are not touched by this.
+name: Deploy to miarqspaces.com (Hostinger)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hostinger
+  cancel-in-progress: false # never stop an upload half-way
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /
+          SITE_URL: https://miarqspaces.com
+          # Optional: add these as repository secrets to deliver quotation enquiries by email.
+          VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
+          VITE_FORMSPREE_ID: ${{ secrets.VITE_FORMSPREE_ID }}
+
+      # Page shown for addresses that do not exist (see public/.htaccess).
+      - run: cp dist/index.html dist/404.html
+
+      - name: Upload to Hostinger
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # encrypted FTP
+          port: 21
+          local-dir: ./dist/
+          server-dir: ./ # the FTP account opens straight into public_html
