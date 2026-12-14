@@ -1,7 +1,7 @@
 /**
- * Brand files from the MIARQ wordmark (Concept 02, "Angles Meet Curves", from the
- * logo concept presentation). The master is the wordmark cut out of the presentation
- * as white on transparent; it is only recoloured and resized here, never redrawn.
+ * Brand files from the MIARQ Spaces Pvt Ltd logo (supplied artwork). The master is the
+ * logo cut out as white on transparent; it is only recoloured and resized here, never
+ * redrawn.
  *
  * Writes to public/brand/:
  *   logo-dark.png   wordmark in espresso, for light backgrounds (header, schema logo)
@@ -45,9 +45,9 @@ export async function buildBrand() {
   await tint(ESPRESSO).resize({ height: H }).png().toFile(path.join(brandOut, 'logo-dark.png'));
   await tint([255, 255, 255]).resize({ height: H }).png().toFile(path.join(brandOut, 'logo-light.png'));
 
-  // Favicon: the M (first letter, about 21% of the wordmark's width) on ivory.
+  // Favicon: the M (first letter: left ~21% of the width, top ~70% above the SPACES line) on ivory.
   const mWidth = Math.round(width * 0.21);
-  const m = await tint(ESPRESSO).extract({ left: 0, top: 0, width: mWidth, height }).png().toBuffer();
+  const m = await tint(ESPRESSO).extract({ left: 0, top: 0, width: mWidth, height: Math.round(height * 0.7) }).png().toBuffer();
   const mark = await sharp(m).trim().resize(132, 132, { fit: 'inside' }).png().toBuffer();
   await sharp({ create: { width: 180, height: 180, channels: 4, background: IVORY } })
     .composite([{ input: mark, gravity: 'centre' }])

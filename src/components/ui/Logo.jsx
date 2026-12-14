@@ -2,7 +2,7 @@ import { site } from '../../data/site.js';
 import { asset } from '../../lib/asset.js';
 
 /**
- * The MIARQ wordmark (Concept 02 from the logo presentation), recoloured only.
+ * The MIARQ Spaces Pvt Ltd logo (supplied artwork), recoloured only.
  * `tone`: "dark" for light backgrounds, "light" for dark ones. `tagline` adds the
  * "Design · Build · Manufacture" line on wide screens.
  */
@@ -13,9 +13,9 @@ export default function Logo({ tone = 'dark', tagline = false, className = '' })
       <img
         src={asset(light ? '/brand/logo-light.png' : '/brand/logo-dark.png')}
         alt=""
-        width="512"
+        width="358"
         height="96"
-        className="h-[24px] w-auto md:h-[28px]"
+        className="h-[40px] w-auto md:h-[46px]"
       />
       {tagline && (
         <span

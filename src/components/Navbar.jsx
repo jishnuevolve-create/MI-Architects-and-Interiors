@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import Logo from './ui/Logo.jsx';
 import { navLinks as allLinks, site } from '../data/site.js';
 
-// The header leaves out Contact: "Start Your Project" already opens the WhatsApp enquiry.
+// The header leaves out Contact: "Start Your Project" already opens the quotation form.
 const navLinks = allLinks.filter((l) => l.id !== 'contact');
 import { sectors } from '../data/projects.js';
 import { showSector } from '../lib/sectorEvents.js';
@@ -56,14 +56,10 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Flat header in the page colour, so it reads as part of the hero; a hairline appears once scrolled. */}
+      {/* Transparent at the top of every page; white once scrolled (or while the mobile menu is open). */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
-          scrolled || open
-            ? 'bg-ivory shadow-[0_1px_0_var(--color-line)]'
-            : active === 'home'
-              ? 'bg-transparent' // see-through over the home hero photo
-              : 'bg-ivory'
+          scrolled || open ? 'bg-white shadow-[0_1px_0_var(--color-line)]' : 'bg-transparent'
         }`}
       >
         <nav aria-label="Main" className="container-x relative !max-w-[1440px] flex h-[72px] items-center justify-between md:h-[84px]">
