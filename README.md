@@ -2,7 +2,7 @@
 
 The website of MiArq Spaces Pvt. Ltd. (Design · Build · Manufacture), Ahmedabad.
 
-Live: https://jishnuevolve-create.github.io/MI-Architects-and-Interiors/
+Live: **https://miarqspaces.com** (backup copy: https://jishnuevolve-create.github.io/MI-Architects-and-Interiors/)
 
 Built with **React 19**, **Vite 6**, **Tailwind CSS 4**, **Framer Motion** (animation) and **Lucide** (icons).
 There is no server or database: the build is a folder of plain HTML, CSS, JavaScript and images.
@@ -68,20 +68,26 @@ The form never shows "sent" unless the service confirms it.
 
 ## Publish
 
-Pushing to the `main` branch on GitHub publishes the site automatically
-(`.github/workflows/deploy-pages.yml`). It takes about a minute.
+Pushing to the `main` branch on GitHub publishes the site automatically, in about 2 minutes:
 
-**One-time setting (recommended):** on GitHub, **Settings → Pages → Build and deployment → Source:
-GitHub Actions**. While it is set to "Deploy from a branch", GitHub briefly publishes the raw source after
-each push and the site can show blank for a few minutes until the workflow publishes the built site again.
+1. **miarqspaces.com (main site, Hostinger)** — `.github/workflows/deploy-hostinger.yml` builds the site and
+   uploads the changed files to Hostinger's `public_html` folder over encrypted FTP. It needs three secrets under
+   **Settings → Secrets and variables → Actions → Repository secrets**: `FTP_SERVER`, `FTP_USERNAME`,
+   `FTP_PASSWORD` (a Hostinger FTP account whose folder is `public_html`). If one is missing, the run stops and
+   says which.
+2. **GitHub Pages (backup copy)** — `.github/workflows/deploy-pages.yml`. Its pages name miarqspaces.com as the
+   main address, so Google lists the domain, not the copy.
 
-Optional GitHub secrets (**Settings → Secrets and variables → Actions**): `VITE_WEB3FORMS_KEY` or
-`VITE_FORMSPREE_ID` for form delivery.
+`public/.htaccess` holds the Hostinger server settings: always https, `www.` sent to the plain address, the
+not-found page, and browser caching.
 
-**Own domain later:** set `SITE_URL` (for example `https://www.miarqspaces.com`) in the workflow so the
-sitemap, canonical and link-preview addresses use it, and set `BASE_PATH` to `/`.
-Any static host also works (Netlify, Vercel, Cloudflare Pages, Hostinger): build command `npm run build`,
-output folder `dist`.
+**Domain and email:** miarqspaces.com is registered at GoDaddy and its DNS is managed there; the website
+record points to Hostinger and **email runs on GoDaddy** (MX records). Publishing never touches DNS or email.
+Never change the nameservers or the MX / TXT / `_dmarc` / `email` records unless you mean to move email.
+
+To check a build on your computer before pushing: `npm run build` then `npm run preview`.
+
+Optional GitHub secrets: `VITE_WEB3FORMS_KEY` or `VITE_FORMSPREE_ID` for form delivery.
 
 ## Undo
 

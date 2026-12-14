@@ -10,8 +10,11 @@ The owner is a beginner: explain changes in simple English.
   `renderPage()` from `src/lib/renderPage.jsx`, which adds the header, footer and fonts.
   A new page needs: its folder + `index.html`, a `src/pages/` file, and an entry in `vite.config.js`
   (build inputs and sitemap list) and `PAGES` in `src/lib/links.js`.
-- Hosted on GitHub Pages under `/MI-Architects-and-Interiors/`. Never hard-code that path: use
-  `asset()` (`src/lib/asset.js`) for files and `src/lib/links.js` for page links; in HTML use `%BASE%` / `%SITE_URL%`.
+- Live at https://miarqspaces.com (Hostinger, uploaded by `.github/workflows/deploy-hostinger.yml`), with a backup
+  copy on GitHub Pages under `/MI-Architects-and-Interiors/`. The site must work from both, so never hard-code
+  a path or domain: use `asset()` (`src/lib/asset.js`) for files and `src/lib/links.js` for page links; in HTML use
+  `%BASE%` / `%SITE_URL%`.
+- Never touch DNS, nameservers or email settings for miarqspaces.com (email runs on GoDaddy).
 
 ## Code rules
 
@@ -45,5 +48,5 @@ The owner is a beginner: explain changes in simple English.
 ## Git and publishing
 
 - Commit each step separately with a clear message. Push to `main` only when the owner asks:
-  pushing publishes the live site.
+  pushing publishes miarqspaces.com within about 2 minutes.
 - Never commit `.env` or any key. Form keys go in GitHub Actions secrets.
