@@ -49,10 +49,9 @@ Every page starts through `src/lib/renderPage.jsx`, which adds the shared header
 - **Every other enquiry button** (hero, closing panels, project galleries, footer Contact) opens a WhatsApp chat
   with a ready-written message. The number is `whatsapp` in `src/data/site.js`.
 
-**Form emails** go to the `email` in `src/data/site.js` (now info@miarqspaces.com) through
-[FormSubmit](https://formsubmit.co). FormSubmit sends that inbox a one-time **"Activate Form"** email; until
-someone clicks it, the form shows an error and no enquiries are delivered.
-To use Web3Forms or Formspree instead, see `.env.example` (and add the key as a GitHub secret, below).
+**Form emails** go to **info@miarqspaces.com** through [Web3Forms](https://web3forms.com) (about 1 second).
+The access key is the GitHub secret `VITE_WEB3FORMS_KEY`; the inbox it delivers to is set on web3forms.com.
+Without that secret the form falls back to FormSubmit (slow, often 30+ seconds) using the `email` in `src/data/site.js`.
 The form never shows "sent" unless the service confirms it.
 
 ## Photos, logo and video
