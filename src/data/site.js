@@ -15,7 +15,7 @@ export const site = {
     { label: '+91 99044 49410', href: 'tel:+919904449410' },
     { label: '+91 90169 94161', href: 'tel:+919016994161' },
   ],
-  email: 'info.miarch@gmail.com',
+  email: 'info@miarqspaces.com',
 
   /**
    * WhatsApp number in international format without "+" or spaces, e.g. "919904449410".
