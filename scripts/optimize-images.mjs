@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildBrand } from './brand.mjs';
+import { buildClientLogos } from './client-logos.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const srcRoot = path.join(root, 'assets-src');
@@ -59,6 +60,8 @@ for (const folder of folders) {
     console.log(`${folder}/${name}  ${width}x${height}  -> ${widths.join(', ')}`);
   }
 }
+
+Object.assign(manifest, await buildClientLogos(srcRoot, outRoot));
 
 fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));

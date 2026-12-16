@@ -60,6 +60,9 @@ The form never shows "sent" unless the service confirms it.
   After adding or replacing one, run `npm run images`. It makes web-size WebP copies in `public/images/` and
   updates `src/data/image-manifest.json`. Refer to a photo by its key, e.g. `photos/hero-lobby`.
   A key with no photo yet shows a labelled placeholder instead of breaking the page.
+- **Client logos** (home and About pages): put the logo file in `assets-src/clients/` (e.g. `cbre.jpg`), run
+  `npm run images`, then add `logo: 'clients/cbre'` to that client in `src/data/site.js`. The script trims the
+  margin and evens out the background; the grid sizes every logo to look equally big.
 - The logo master is `assets-src/brand/miarq-wordmark.png` (white on transparent). Run `npm run brand` to
   remake the header/footer logo, the browser-tab icon and the link-preview image in `public/brand/`.
 - The studio film is `public/media/miarq-film.mp4` (720p, no sound, about 8 MB). Keep any replacement small:

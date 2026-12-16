@@ -4,6 +4,7 @@ import Parallax from '../ui/Parallax.jsx';
 import Picture from '../ui/Picture.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import { site } from '../../data/site.js';
+import { ClientGrid } from '../Clients.jsx';
 import { strengths } from '../../data/content.js';
 
 const ease = [0.22, 0.61, 0.36, 1];
@@ -287,7 +288,7 @@ export function UnderOneRoof() {
   );
 }
 
-/** Client names in a fine-ruled grid. */
+/** About page client section: the same grid as the home page. */
 export function ClientWall() {
   return (
     <section className="py-16 md:py-24">
@@ -298,20 +299,9 @@ export function ClientWall() {
             Trusted by <em className="text-bronze-deep">Leading Names.</em>
           </h2>
         </Reveal>
-        <ul className="mt-12 grid grid-cols-2 overflow-hidden rounded-[28px] border border-line bg-paper sm:grid-cols-3 lg:grid-cols-5">
-          {site.clients.map((c, i) => (
-            <Reveal
-              as="li"
-              key={c}
-              delay={(i % 5) * 0.04}
-              className="group -mt-px -ml-px flex min-h-[110px] items-center justify-center border-t border-l border-line px-4 text-center"
-            >
-              <span className="display text-[19px] text-charcoal/75 transition-colors duration-300 group-hover:text-bronze-deep md:text-[22px]">
-                {c}
-              </span>
-            </Reveal>
-          ))}
-        </ul>
+        <div className="mt-12">
+          <ClientGrid />
+        </div>
       </div>
     </section>
   );

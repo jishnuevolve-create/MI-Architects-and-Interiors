@@ -22,6 +22,18 @@
     "height": 1116,
     "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQBACdASoYABMAPu1mrVAppSQisBgIATAdiWcAyywPMBPF8vkvkJjzpDT6/hgA/panNKoDtUaUWTCeJ0Kn9ypQmcUgTbYBSjHua5vP+gpk4hhiCf6piYAA"
   },
+  "photos/hero-lobby": {
+    "base": "/images/photos/hero-lobby",
+    "widths": [
+      480,
+      800,
+      1200,
+      1384
+    ],
+    "width": 1384,
+    "height": 691,
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYAAwAPu1kqU4ppaOiMAgBMB2JYwCdMoADUDKqbM7OSfehAAD0OqwwDMoc6/aquG2h8Yhd24Kr+eaOqFVxAIHZxb90naBIwFvFgAAA"
+  },
   "photos/living-room": {
     "base": "/images/photos/living-room",
     "widths": [
@@ -890,16 +902,106 @@
     "height": 591,
     "placeholder": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASoYAAsAPu1iqU2ppaQiMAgBMB2JZQCdABRZTr4AAAD92QqEzKRCISejzq6qRQG66HJLyTIMWu9gAA=="
   },
-  "photos/hero-lobby": {
-    "base": "/images/photos/hero-lobby",
+  "clients/asian-paints": {
+    "base": "/images/clients/asian-paints",
     "widths": [
-      480,
-      800,
-      1200,
-      1384
+      240,
+      267
     ],
-    "width": 1384,
-    "height": 691,
-    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQBACdASoYAAwAPu1kqU4ppaOiMAgBMB2JYwCdMoADUDKqbM7OSfehAAD0OqwwDMoc6/aquG2h8Yhd24Kr+eaOqFVxAIHZxb90naBIwFvFgAAA"
+    "width": 267,
+    "height": 220,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/calvin-klein": {
+    "base": "/images/clients/calvin-klein",
+    "widths": [
+      240,
+      435
+    ],
+    "width": 435,
+    "height": 71,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/hitachi": {
+    "base": "/images/clients/hitachi",
+    "widths": [
+      240,
+      480,
+      588
+    ],
+    "width": 588,
+    "height": 96,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/indian-potash": {
+    "base": "/images/clients/indian-potash",
+    "widths": [
+      240,
+      258
+    ],
+    "width": 258,
+    "height": 145,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/laundry-post": {
+    "base": "/images/clients/laundry-post",
+    "widths": [
+      240,
+      480,
+      640
+    ],
+    "width": 848,
+    "height": 174,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/lofy": {
+    "base": "/images/clients/lofy",
+    "widths": [
+      83
+    ],
+    "width": 83,
+    "height": 29,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/oyo": {
+    "base": "/images/clients/oyo",
+    "widths": [
+      240,
+      480,
+      640
+    ],
+    "width": 1186,
+    "height": 418,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/sahjanand-group": {
+    "base": "/images/clients/sahjanand-group",
+    "widths": [
+      240,
+      273
+    ],
+    "width": 273,
+    "height": 375,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/sanjivani": {
+    "base": "/images/clients/sanjivani",
+    "widths": [
+      197
+    ],
+    "width": 197,
+    "height": 109,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+  },
+  "clients/voltas": {
+    "base": "/images/clients/voltas",
+    "widths": [
+      240,
+      480,
+      532
+    ],
+    "width": 532,
+    "height": 104,
+    "placeholder": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
   }
 }

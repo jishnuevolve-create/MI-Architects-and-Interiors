@@ -49,11 +49,27 @@ export const site = {
 
   sectors: ['Residential', 'Commercial', 'Retail', 'Education', 'Healthcare'],
 
-  /** Client and brand names listed in the company profile. Shown as text only. */
+  /**
+   * Clients from the company profile and the owner. `logo` is a file in assets-src/clients
+   * (then run npm run images); a client without one is shown by name. Logos first, so the grid stays tidy.
+   * `size` nudges a logo that looks too light or too heavy next to the others (1 = normal).
+   */
   clients: [
-    'Asian Paints', 'Voltas', 'CBRE', 'Hitachi Energy', 'Calvin Klein', 'Pandora',
-    'French Connection', 'OYO', 'Indian Potash Limited', 'Sanjivani Hospital',
-    'Sahjanand Group', 'Flourish', 'LOFY', 'Home Versity', 'Laundry Post',
+    { name: 'Asian Paints', logo: 'clients/asian-paints', size: 1.15 },
+    { name: 'Voltas', logo: 'clients/voltas' },
+    { name: 'Hitachi Energy', logo: 'clients/hitachi' },
+    { name: 'Calvin Klein', logo: 'clients/calvin-klein' },
+    { name: 'OYO', logo: 'clients/oyo', size: 0.9 },
+    { name: 'Indian Potash Limited', logo: 'clients/indian-potash', size: 1.15 },
+    { name: 'Sanjivani Hospital', logo: 'clients/sanjivani', size: 1.3 },
+    { name: 'Sahjanand Group', logo: 'clients/sahjanand-group', size: 1.2 },
+    { name: 'LOFY', logo: 'clients/lofy', size: 0.75 },
+    { name: 'Laundry Post', logo: 'clients/laundry-post' },
+    { name: 'CBRE' },
+    { name: 'Pandora' },
+    { name: 'French Connection' },
+    { name: 'Flourish' },
+    { name: 'Home Versity' },
   ],
 };
 

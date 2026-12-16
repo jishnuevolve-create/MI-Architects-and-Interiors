@@ -230,15 +230,6 @@
   scrollbar-width: none;
 }
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /*
  * Mobile centring. Add .mc to a block to centre its headings, labels, text and buttons on
  * phones (below 768px); desktop keeps its own alignment. Checklists and form fields stay
