@@ -14,28 +14,25 @@ function logoSize(name, size = 1) {
   return { width: `calc(var(--logo-scale) * ${Math.round(h * aspect * size)}px)`, aspectRatio: `${width} / ${height}` };
 }
 
-/** Every client in one even, fine-ruled grid: the logo when we have it, otherwise the name. */
+/** Clients that have a logo, in one even, fine-ruled grid. A client is listed once its logo is added. */
 export function ClientGrid() {
+  const withLogo = site.clients.filter((c) => c.logo && imageInfo(c.logo));
   return (
-    <ul className="grid grid-cols-3 overflow-hidden rounded-[28px] border border-line bg-white [--logo-scale:0.62] sm:[--logo-scale:0.95] lg:grid-cols-5 lg:[--logo-scale:1.1]">
-      {site.clients.map((c, i) => (
+    <ul className="grid grid-cols-2 overflow-hidden rounded-[28px] border border-line bg-white [--logo-scale:0.75] sm:[--logo-scale:0.95] md:grid-cols-5 md:[--logo-scale:0.75] lg:[--logo-scale:1.1]">
+      {withLogo.map((c, i) => (
         <Reveal
           as="li"
           key={c.name}
           delay={(i % 5) * 0.04}
-          className="-mt-px -ml-px flex min-h-[92px] items-center justify-center border-t border-l border-line px-3 text-center sm:min-h-[120px] lg:min-h-[140px]"
+          className="-mt-px -ml-px flex min-h-[100px] items-center justify-center border-t border-l border-line px-4 sm:min-h-[120px] lg:min-h-[140px]"
         >
-          {c.logo && imageInfo(c.logo) ? (
-            <Picture
-              name={c.logo}
-              alt={`${c.name} logo`}
-              className="max-w-full !bg-transparent"
-              imgClassName="object-contain"
-              style={logoSize(c.logo, c.size)}
-            />
-          ) : (
-            <span className="display text-[15px] leading-tight text-charcoal/75 sm:text-[19px] md:text-[22px]">{c.name}</span>
-          )}
+          <Picture
+            name={c.logo}
+            alt={`${c.name} logo`}
+            className="max-w-full !bg-transparent"
+            imgClassName="object-contain"
+            style={logoSize(c.logo, c.size)}
+          />
         </Reveal>
       ))}
     </ul>

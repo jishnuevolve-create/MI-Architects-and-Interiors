@@ -51,7 +51,7 @@ export const site = {
 
   /**
    * Clients from the company profile and the owner. `logo` is a file in assets-src/clients
-   * (then run npm run images); a client without one is shown by name. Logos first, so the grid stays tidy.
+   * (then run npm run images). Only clients with a logo are shown; the rest wait here for theirs.
    * `size` nudges a logo that looks too light or too heavy next to the others (1 = normal).
    */
   clients: [
